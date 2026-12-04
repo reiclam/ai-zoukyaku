@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="スターバックスは、注文と支払いを先に済ませ、店では受け取るだけにしました。アメリカの直営店では、注文の約31％がこの形です。並ぶ時間と迷う時間を先に消す仕組みを、小さなネットショップの事前注文・予約・取り置きに転用する手順を整理しました。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AI増客" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する | AI増客 ─ EC増客の相談室" />
+    <meta property="og:description" content="スターバックスは、注文と支払いを先に済ませ、店では受け取るだけにしました。アメリカの直営店では、注文の約31％がこの形です。並ぶ時間と迷う時間を先に消す仕組みを、小さなネットショップの事前注文・予約・取り置きに転用する手順を整理しました。" />
+    <meta property="og:url" content="https://ai-zoukyaku.com/articles/tenyo-starbucks-mobileorder.html" />
+    <meta property="og:image" content="https://ai-zoukyaku.com/assets/ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する | AI増客 ─ EC増客の相談室" />
+    <meta name="twitter:description" content="スターバックスは、注文と支払いを先に済ませ、店では受け取るだけにしました。アメリカの直営店では、注文の約31％がこの形です。並ぶ時間と迷う時間を先に消す仕組みを、小さなネットショップの事前注文・予約・取り置きに転用する手順を整理しました。" />
+    <meta name="twitter:image" content="https://ai-zoukyaku.com/assets/ogp.jpg" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iI2ZmNmEzZCIvPgogIDxsaW5lIHgxPSIyNTYiIHkxPSI1OCIgeDI9IjI1NiIgeTI9IjExMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjE3Ii8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDUiIHI9IjIxIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iODIiIHk9IjE5NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjgyIiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIzOTQiIHk9IjE5NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjgyIiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIxMDgiIHk9IjExNiIgd2lkdGg9IjI5NiIgaGVpZ2h0PSIyMjAiIHJ4PSI1OCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjIwMiIgY3k9IjIxOCIgcj0iMTgiIGZpbGw9IiNlMDRlMjYiLz4KICA8Y2lyY2xlIGN4PSIzMTAiIGN5PSIyMTgiIHI9IjE4IiBmaWxsPSIjZTA0ZTI2Ii8+CiAgPHBhdGggZD0iTTIwNyAyNDMgUTI1NiAyOTggMzA1IDI0MyIgc3Ryb2tlPSIjZTA0ZTI2IiBzdHJva2Utd2lkdGg9IjEzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cmVjdCB4PSIxNjYiIHk9IjM3MiIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI4MCIgcng9IjI2IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDEyIiByPSIxMyIgZmlsbD0iI2UwNGUyNiIvPgo8L3N2Zz4K" />
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFLklEQVR4nJ2XX4hUdRTHP+d3747r7uyqa5kbm4kYIWUPEWKtQhqIpouYrD0IbgpGGimZmr3VixJoYJr6EP17SEsKMjHKnnKVkiJKkeghESw3U3fdnZ3d2bn39+vh3Jk7s3NndvUHl7lzf+f3O9/z/xwBcJ2dnhw/HrpNC2bhmW3AMpx7EIcBhGorO6C/DU1VSQCHYBG5AnxDaN+Rw91/FXhKkfnmhS/gyV48M5XAgnW1LoUwgKdW6Pu5k+D5temNgG8gtDcJ3XY5dOYj19npCYDb1L6OhgkfkwsgtCEi1SU3Hgz2w7wl8NIe/XbkDTj/HTQ2gw2ra8I5i2c8JviQzXXJ4bOfGLelfQZiDpALLNaGiHhVmQM4B54HA7cgN6TPwC395mpqTRDxsDYkF1jEHHBb2mcY8mYXKa+Z0DoQr7YeAWehPg2/d8PpT+HPX/W9Pq17Yy7xCK0j5TWTN7t8xK0gsC5SewK9AZFy6UTAr1PpcfouorSxvLpsAigRozzdCh+kDeuq2NvAcFYdrtTJjKffR4YVxHAWUhPL7R+Gen5iYxIIUSeXNnGbFyYbzhjIZmD2Y/D0amiZHksPyiw9GerqobdHQUGsqYFe6D4BF8/VNE8yAONpjD/xDLy4Wx3sbtfRvXD6aNUISbC7QJiHpimw9nVlHgaqxtGPsypx0l4Y6F7nVmidqeaSSktXAjAC+RGYOQeaW5SJ56tJjOCcVQczJnZQo7+6F/33fD3r18HDj0MwUu6k1TUADGVUAkZbRxDPT7wIKewl+LMN47RdE4AY9eqlXbDmVVWhmCIQlxui/6sPGbn8h9I7V3S64Prf9H/5Pra/N94To1pYug6e3wb5XAXAcgDOgp+C5evhgYfiz6E6z8C3x+jZsYEb+7aVSKfefevIW1zbvpG+YwdjqUUAgekzoWOjRk0QlIGorCAiGtclYSNGcdY/Op/0kmWkF68qkVIva1y4nPw/l2mYtzjWZlECp2ZNME8yAGNU6wX66LLUrDncf/BULLmJJLSWxkUraVy0Mr7HjAIgMp4oEAjy8QWji4tzuPwINnM7YiBFWjecxeWGEgqSi6MiPzKGD0h04IM3tbxKKYjIEYez3Ni3ncHuU9jBfmw2w9AvP3B9z8uEfTdiiSE244WzcGinmmFU1azMhMbTNDqtDd4+UaI+U3wPrl3h9meHCPt7QcDUN9K8agOp2XOVaYHWhir57vVw6TxMmVaRDZNTsedr3K7dCYs6K7aLyg3y4BxSl6pKw29n4L0dUN8Q5ZbyldxHhQGk6uHz/ZAbhgUdmsuJHMlpyyZ+ndLbUPdMlDMcGkk/fw/H31W1V+mUqldDUe9meBCmtmpaFilJjpVZMl5O27b/rmqZrtEtVe8kC7ZvnASZPuj9V7VhSitj4dIS5oVklqrXbrkkW94ZgNILxcDke2H1K3BPa5wjCmBsGGPJ9MEXB+Fmz5jMxwdADGRvw3Ob4clny7EVSCrOCBx4DeqawVXtkosASnNeFRACTS0qqbXFsOzZ2gFA6/6v497AGEhPisrxGLMFOB/cVYxpiwaRZCDOqbrFAJHH40gvWVMgKAfr+VQ6afmNGAFrrxqcnMQvdBrJtHg+XPop6oZTUYPi0dTRRVNHl4Lz/Kg7NnDxx5JqmCiQVZ5yUtyW9hkE5gJG0thqs4FoLX9kPrTcF0dIIbaNR9GSmT5NPlVHNRdijGBdBt/OHf9oJgJDg7VGrwiM0S640gSJo9mdDaemEleChMnDSM3h9G7H8/GtmuP5/+5ehjaaxKLSAAAAAElFTkSuQmCC" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAF1ElEQVR4nO3dy3UbORBGYZDHeXipKOwUlIcnnlEeTmEUhZaKRF6Mmoei+wGg8aj6635Le4Zqdl+VQTRFXZIBH79+fMw+Bpx3eXm9TD+G0V+QeOOYEfiQL0jEGBV31y9CyFjTM+4uD0zIyNEj7KYPSMio0TLsa6sHImbUatnO6e8MQkZLZ6f1qf+ZmA/8+9/6n//zc+xxOHMm6uolBzEf2Ir56O9wqq2q7wRi3lEaK9N6U82kLp7QxIxRalorCpqYD9QsJVh+7CptLjtoYj5wJkyi3lXSXlbQxIzZchs8DJqYYUVOi7tBEzOsOWqy2a1vwILNoJnOsGqvzdWgibnCmRsk3FwpttUoS46WasIk5qb+CprpDC/WWv0240CkLRP36GYJk7mLLxOa6dzQXrDE3Mxjs6yheyLc4W5BM53h1X27TGhIIWhIuabEcgP+LQ0zoSGFoCGFoCGFoCHlygtCqPj49eODCQ0pBA0pBA0pBA0pBA0pBA0pF9ltOz5ea5/oe7V1gibgc0QC9x80IbflPGzfa2hibs/5OfU5oZ2fdDccTmt/E5qYx3F4rn0F7fAEu+fsnPsJ2tmJleLo3PsI2tEJleXkGvgIGshkP2gnkyEEB9fCdtAOTmA4xq+J7aCBQnaDNj4JQjN8bewGDVQgaEghaEixGbThNRo+Gb1GNoMGKhE0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pMz/XA6jt1BRafJnecyd0MSsZ/I1nTehjcb8/vy0+ufff78NPpKvrB7XpkmTes6Edhbz0d/1ZvW4dk26xuODdhhzyX/TmtXjyjLhWrPLkcqCGBmP1eOyLHzQNSGMiMfqcVkXPmhoIWhIIWhIIWhICR90zY2JETczrB6XdeGDTqkshJHRWD0uywj6U04QM6KxelxWEfSdvTBmRmP1uCz6NvsArLEaiNXjsoYJDSkEDSkEDSkEDSkEDSkEDSkEDSkEDSkEDSkEDSnjg578yToYaMK15r0cGe5/+HT0eyqWr817OfLMWXI4mtJWfpL6/fnJzLFkmXSN503o5Qkb/eCZLe/PT8OmpauAF5OH1fxPH11jLPK1sHpHPeNrFjP4Ly27HBnWQuq1BNh6XHMxG0XQmbaCahX23uMQcz52OQp8//22GV3NTkjONwIxl7G5hk7J3Dr63qgXa6ZjNrh+TokJXWUJrVfYpkM2jqBPaB02IZ9H0A08hpgbOAG3Z3cNnZLpdXRoRtfPKbFtBzG2gzY8CcIyfk1sB52S+RMYioNrYT9ooICPoB1MBnlOroGPoFNyc0IlOTr3foJOydWJleHsnPsKOiV3J9g1h+fa9o2VI9x46cNhyAt/E/qe4xNvlvNz6ntC32Nan+M85IVO0I8IfJ9IwI90g0ZIvtfQwAOChhSChhSChhSChhSChhSChhSChhSChhSChhQ+aCYlnfd9iL4/o0Ts93KohPwocNgxg1YN+VHAsOOtoaPEnFKs5/opXtCQFivogBMr2nOOFTTkxQk62KT6ItBzjxM0QiBoSOFOYWePv56CX0PRFxO6o7XfteLy93c7QtCd7IVL1P0QdAc5wRJ1HwQNKQQNKQQNKdfLy+tl9kGoydmaY/uuvcvL64UJ3clesMTcD0F3tBYuMffFncLOCHisa0r/rz1mHwhwxtJwnCVHwJ+vuwn03OMEjRBuQYdYdgSaVDcBnvN9u0xoSIkXdICJdRPpuX76a5kR6oNnVH/WLlDIj0vl2PvQy4VXCTtQyFtWXwiGmtJwa20jI94aGhK2duVWgw6xhQdJmxOaqGHVXpssOeDK0aDdDZopDW8OJzRRw4qcFrOWHESN2XIbzF5DEzVmKWmv6EUhUWO00uaKdzmIGqPUtFa1bUfU6K22sep9aKJGL2faOh0lb2RCKy2GZLMpS9g4o9W/+E2XDUSNUq2Xrl3WwYSNHD1eh3V9YUfYWNNzQ2HITgVhY9Su2PCtN+KOY8bWrom9ZCLXYOHexB9odOgJR+hMTQAAAABJRU5ErkJggg==" />
+    <title>スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する | AI増客 ─ EC増客の相談室</title>
+    <link rel="canonical" href="https://ai-zoukyaku.com/articles/tenyo-starbucks-mobileorder.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    .source-note{font-size:12px;line-height:1.7;color:var(--muted,#8a8f98);margin-top:12px}
+</style>
+<style>
+      :root {
+        --bg: #fff7ea;
+        --bg-soft: #ffefdb;
+        --card: #ffffff;
+        --ink: #33261a;
+        --ink-soft: #6f5b49;
+        --line: #f0ddc4;
+        --coral: #ff6a3d;
+        --coral-deep: #e04e26;
+        --teal: #0e9594;
+        --sun: #ffc53d;
+        --shadow: 0 10px 30px rgba(190, 110, 40, .14);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1e1712;
+          --bg-soft: #2a2019;
+          --card: #2c231b;
+          --ink: #fdf3e3;
+          --ink-soft: #cdb49b;
+          --line: #4a3826;
+          --coral: #ff8059;
+          --coral-deep: #ff9a76;
+          --teal: #2fc4c2;
+          --sun: #ffd166;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+        line-height: 1.7; -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3, h4 { line-height: 1.35; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--teal); }
+      img { max-width: 100%; display: block; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 40px 0 8px; }
+      .site-name { font-weight: 800; font-size: .95rem; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 14px; }
+      .site-name b { color: var(--ink); }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: center; }
+      .hero-label {
+        display: inline-block; background: var(--sun); color: #4a3200;
+        font-weight: 800; font-size: .82rem; padding: 5px 14px; border-radius: 999px; letter-spacing: .04em;
+      }
+      .hero h1 { font-size: clamp(1.75rem, 4.8vw, 2.7rem); font-weight: 800; margin: 16px 0 14px; }
+      .hero h1 .phrase { display: inline-block; }
+      .hero h1 .hl { color: var(--coral-deep); }
+      .hero-sub { color: var(--ink-soft); font-size: 1.0rem; margin-bottom: 22px; }
+      .hero-stat {
+        background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 22px;
+      }
+      .hero-stat-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .hero-stat-top .rank { font-weight: 800; color: var(--ink-soft); font-size: .9rem; }
+      .hero-stat-top .worry { font-weight: 800; font-size: 1.15rem; }
+      .hero-stat-top .pct { font-weight: 800; font-size: 2rem; color: var(--coral-deep); margin-left: auto; line-height: 1; }
+      .bar { height: 14px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+      .bar > i { display: block; height: 100%; border-radius: 999px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+        border-radius: 999px; text-decoration: none; transition: transform .15s ease;
+      }
+      .btn-main {
+        background: var(--coral); color: #fff; font-size: 1.08rem; padding: 14px 30px;
+        box-shadow: 0 8px 20px rgba(255, 106, 61, .35); min-height: 52px;
+      }
+      .btn-main:hover { transform: translateY(-2px); }
+      .hero-img { border-radius: 28px; border: 3px solid var(--line); box-shadow: var(--shadow); width: 100%; height: auto; }
+      .hero-note { font-size: .85rem; color: var(--ink-soft); margin-top: 14px; }
+      .hero-worries-sp { display: none; }
+
+      .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 26px 0 6px; }
+      .chip {
+        background: var(--card); border: 2px solid var(--line); border-radius: 16px;
+        padding: 12px 10px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+        display: flex; flex-direction: column; gap: 2px; min-height: 44px;
+      }
+      .chip:hover { border-color: var(--chip-c, var(--coral)); }
+      .chip .c-name { font-weight: 800; font-size: .92rem; line-height: 1.4; }
+      .chip .c-pct { font-weight: 800; font-size: 1.25rem; color: var(--chip-c, var(--coral-deep)); line-height: 1.1; }
+      .chip .c-bar { height: 7px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; }
+      .chip .c-bar i { display: block; height: 100%; background: var(--chip-c, var(--coral)); border-radius: 99px; }
+
+      /* philosophy strip */
+      .philosophy { text-align: center; padding: 40px 0 4px; }
+      .philosophy .ph-main { font-size: clamp(1.25rem, 3.4vw, 1.7rem); font-weight: 800; line-height: 1.6; }
+      .philosophy .ph-sub { color: var(--ink-soft); margin-top: 10px; font-size: .98rem; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0 8px; }
+      .sec-head { text-align: center; margin-bottom: 26px; }
+      .sec-head h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 800; }
+      .sec-head p { color: var(--ink-soft); margin-top: 8px; }
+
+      /* worry cards */
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+      .wcard {
+        background: var(--card); border: 2px solid var(--line); border-top: 8px solid var(--wc, var(--coral));
+        border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .wcard-top { display: flex; align-items: baseline; gap: 10px; }
+      .wcard-top h3 { font-size: 1.28rem; font-weight: 800; }
+      .wcard-top .pct { margin-left: auto; font-size: 1.9rem; font-weight: 800; color: var(--wc, var(--coral-deep)); line-height: 1; }
+      .wcard .bar > i { background: var(--wc, var(--coral)); }
+      .vs { display: grid; gap: 8px; }
+      .vs-row { border-radius: 12px; padding: 10px 12px; font-size: .93rem; }
+      .vs-ai { background: color-mix(in srgb, var(--wc, var(--coral)) 10%, var(--card)); }
+      .vs-human { background: var(--bg-soft); }
+      .vs-row .tag {
+        display: inline-block; font-weight: 800; font-size: .74rem; padding: 2px 9px;
+        border-radius: 999px; margin-bottom: 4px; color: #fff; background: var(--wc, var(--coral));
+      }
+      .vs-human .tag { background: var(--ink-soft); }
+      .vs-row p { line-height: 1.55; }
+      .wcard-agent { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--ink-soft); }
+      .wcard-actions { margin-top: auto; }
+      .btn-worry { background: var(--wc, var(--coral)); color: #fff; font-size: 1rem; padding: 12px 18px; min-height: 48px; width: 100%; }
+      .btn-worry:hover { transform: translateY(-2px); }
+
+      .avatar {
+        flex: none; width: 46px; height: 46px; border-radius: 50%;
+        background: var(--ac, var(--coral)); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .avatar svg { width: 30px; height: 30px; }
+      .avatar.lg { width: 64px; height: 64px; }
+      .avatar.lg svg { width: 42px; height: 42px; }
+
+      /* ---------- Toolkit ---------- */
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+      .tab {
+        cursor: pointer; font-family: inherit; font-weight: 800; font-size: .95rem; color: var(--ink);
+        background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+        padding: 10px 18px; min-height: 44px;
+      }
+      .tab[aria-selected="true"] { background: var(--tc, var(--coral)); border-color: var(--tc, var(--coral)); color: #fff; }
+      .toolkit {
+        background: var(--card); border: 2px solid var(--line); border-radius: 28px;
+        box-shadow: var(--shadow); padding: 26px;
+      }
+      .agent-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+      .agent-head .a-name { font-weight: 800; font-size: 1.15rem; }
+      .agent-head .a-role { color: var(--ink-soft); font-size: .88rem; }
+      .agent-quote { color: var(--ink-soft); font-size: .95rem; margin: 6px 0 20px; }
+      .tool-block { margin-bottom: 24px; }
+      .tool-block > h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+      .tool-block > h4 .tb-num {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--tc, var(--coral));
+        color: #fff; font-size: .85rem; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .prompt-box {
+        background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px;
+      }
+      .prompt-text {
+        white-space: pre-wrap; word-break: break-word; font-size: .94rem; line-height: 1.75;
+        font-family: inherit; margin: 0 0 12px;
+      }
+      .btn-copy { background: var(--tc, var(--coral)); color: #fff; padding: 10px 22px; font-size: .95rem; min-height: 44px; }
+      .copy-done { font-size: .88rem; color: var(--teal); font-weight: 800; margin-left: 10px; }
+      .steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+      .steps-list li {
+        display: flex; gap: 12px; background: var(--bg); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 10px 14px; font-size: .95rem; align-items: flex-start;
+      }
+      .steps-list .s-num {
+        flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--sun); color: #4a3200;
+        font-weight: 800; font-size: .82rem; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .check-list li {
+        display: flex; gap: 10px; background: var(--bg); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 10px 14px; font-size: .95rem; align-items: flex-start;
+      }
+      .check-list .ck {
+        flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 2px;
+        border: 2.5px solid var(--tc, var(--coral)); background: transparent;
+      }
+      .tool-note { font-size: .88rem; color: var(--ink-soft); margin-top: 8px; }
+
+      /* mini check (auxiliary wizard) */
+      .mini-check { border-top: 2px dashed var(--line); padding-top: 20px; }
+      .mini-check > h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; }
+      .mini-check .mc-sub { color: var(--ink-soft); font-size: .9rem; margin-bottom: 14px; }
+      .bubble {
+        position: relative; background: var(--bg-soft); border-radius: 18px;
+        padding: 14px 16px; font-weight: 700; font-size: 1.02rem; margin-bottom: 14px;
+      }
+      .opts { display: grid; gap: 10px; }
+      .opt {
+        text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+        background: var(--bg); border: 2px solid var(--line); border-radius: 14px;
+        padding: 13px 16px; font-size: .98rem; font-weight: 700; min-height: 50px; width: 100%;
+      }
+      .opt:hover { border-color: var(--tc, var(--coral)); }
+      .wizard-nav { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+      .btn-ghost {
+        background: transparent; color: var(--ink-soft); border: 2px solid var(--line);
+        padding: 10px 20px; font-size: .95rem; min-height: 44px;
+      }
+      .progress-label { margin-left: auto; color: var(--ink-soft); font-size: .88rem; font-weight: 700; }
+      .privacy-note {
+        display: flex; gap: 8px; align-items: flex-start; margin-top: 16px;
+        font-size: .86rem; color: var(--ink-soft); background: var(--bg);
+        border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 14px;
+      }
+      .result-score { text-align: center; margin-bottom: 6px; }
+      .result-score .score-num { font-size: 2.8rem; font-weight: 800; color: var(--tc, var(--coral-deep)); line-height: 1; }
+      .result-score .score-label { color: var(--ink-soft); font-weight: 700; font-size: .9rem; }
+      .finding { background: var(--bg-soft); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; font-size: .96rem; }
+      .finding h5, .moves-h { font-size: .98rem; margin: 0 0 8px; font-weight: 800; }
+      .moves { display: grid; gap: 10px; margin-bottom: 18px; }
+      .move { display: flex; gap: 12px; background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+      .move .pri {
+        flex: none; align-self: flex-start; color: #fff; font-weight: 800; font-size: .78rem;
+        padding: 4px 10px; border-radius: 999px; background: var(--tc, var(--coral)); white-space: nowrap;
+      }
+      .move .m-title { font-weight: 800; font-size: 1rem; }
+      .move .m-body { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+      .result-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn-start { background: var(--tc, var(--coral)); color: #fff; padding: 12px 24px; font-size: 1rem; min-height: 48px; }
+      .fade-in { animation: fadeUp .35s ease both; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+
+      /* ---------- Cannot / expert ---------- */
+      .cannot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 26px; }
+      .cannot-item {
+        background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .cannot-item .ci-worry { font-size: .8rem; font-weight: 800; color: var(--ink-soft); margin-bottom: 4px; }
+      .cannot-item .ci-body { font-weight: 800; font-size: 1.02rem; line-height: 1.55; }
+      .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 28px; }
+      .reason { background: var(--bg-soft); border-radius: 16px; padding: 18px; }
+      .reason h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+      .reason p { color: var(--ink-soft); font-size: .94rem; }
+      .expert {
+        background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+        padding: 26px; text-align: center; box-shadow: var(--shadow);
+      }
+      .expert h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+      .expert p { color: var(--ink-soft); max-width: 600px; margin: 0 auto 16px; font-size: .96rem; }
+      .btn-quiet {
+        background: var(--bg); color: var(--ink); border: 2px solid var(--line);
+        padding: 12px 26px; font-size: 1rem; min-height: 48px;
+      }
+      .btn-quiet:hover { border-color: var(--teal); }
+      .expert .ex-org { font-size: .85rem; color: var(--ink-soft); margin-top: 12px; }
+
+      /* ---------- Agents ---------- */
+      .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+      .agent-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 20px 16px; text-align: center; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; align-items: center; gap: 6px;
+      }
+      .agent-card .ag-name { font-weight: 800; font-size: 1.2rem; }
+      .agent-card .ag-role { font-size: .78rem; font-weight: 800; color: #fff; background: var(--ac, var(--coral)); padding: 3px 12px; border-radius: 999px; }
+      .agent-card .ag-skill { font-weight: 700; font-size: .92rem; }
+      .agent-card .ag-quote { color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+
+      footer { margin-top: 56px; border-top: 2px solid var(--line); padding: 26px 0 40px; color: var(--ink-soft); font-size: .85rem; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+      .foot-links a { min-height: 32px; display: inline-flex; align-items: center; }
+
+      @media (max-width: 820px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+        .hero { padding-top: 20px; }
+        .hero h1 { font-size: 1.62rem; line-height: 1.32; margin: 12px 0 10px; }
+        .br-pc { display: none; }
+        .hero-sub { font-size: .94rem; margin-bottom: 16px; }
+        .hero-stat { padding: 12px 14px; margin-bottom: 16px; }
+        .hero-stat-top .pct { font-size: 1.6rem; }
+        .hero-img { height: 168px; object-fit: cover; }
+        .hero-note { margin-top: 10px; }
+        .hero-worries-sp {
+          display: block; margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--line);
+          font-size: .86rem; font-weight: 700; color: var(--ink-soft); line-height: 1.8;
+        }
+        .hero-worries-sp b { color: var(--ink); }
+        .chips { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px; }
+        .chip { padding: 9px 10px; }
+        .chip .c-pct { font-size: 1.05rem; }
+        .chip .c-name { font-size: .82rem; }
+        .chips .chip:last-child { grid-column: span 2; }
+        .toolkit { padding: 20px 16px; }
+        .philosophy { padding-top: 28px; }
+      }
+    </style>
+<style>
+      a.chip { text-decoration: none; }
+      .crumbs { padding: 18px 0 0; font-size: .88rem; color: var(--ink-soft); }
+      .crumbs a { color: var(--ink-soft); }
+      .worry-head { padding: 10px 0 6px; }
+      .worry-head h1 { font-size: 1.7rem; line-height: 1.35; }
+      .back-link { padding: 6px 0 26px; }
+    </style>
+
+<style>
+.article-body{max-width:760px;margin:0 auto;padding:8px 20px 40px}
+.article-body h1{font-size:clamp(1.5rem,4.2vw,2.1rem);font-weight:800;margin:18px 0 16px}
+.article-body h2{font-size:1.25rem;font-weight:800;margin:34px 0 10px}
+.article-body p{margin:0 0 14px;color:var(--ink)}
+.article-body ul,.article-body ol{margin:0 0 14px;padding-left:1.4em}
+.article-body li{margin-bottom:6px}
+.prompt-box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.prompt-box .prompt-text{white-space:pre-wrap;font-size:.95rem;line-height:1.8}
+.prompt-box button{margin-top:12px;background:var(--coral);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer;font-family:inherit}
+.prompt-box .copied{color:var(--teal);font-weight:800;margin-left:10px}
+.article-cta{background:var(--bg-soft);border-radius:16px;padding:18px;margin:28px 0}
+.art-list{max-width:760px;margin:0 auto;padding:8px 20px 40px}
+.art-list a{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.art-list a b{font-size:1.05rem}
+.art-list a span{display:block;color:var(--ink-soft);font-size:.9rem;margin-top:4px}
+.crumbs{max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.9rem;color:var(--ink-soft)}
+.site-foot{border-top:2px solid var(--line);padding:22px 20px;text-align:center;color:var(--ink-soft);font-size:.85rem}
+</style>
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する", "description": "スターバックスは、注文と支払いを先に済ませ、店では受け取るだけにしました。アメリカの直営店では、注文の約31％がこの形です。並ぶ時間と迷う時間を先に消す仕組みを、小さなネットショップの事前注文・予約・取り置きに転用する手順を整理しました。", "author": {"@type": "Organization", "name": "AI増客 ─ EC増客の相談室"}, "publisher": {"@type": "Organization", "name": "レイクラム合同会社"}, "mainEntityOfPage": "https://ai-zoukyaku.com/articles/tenyo-starbucks-mobileorder.html"}</script>
+<!-- GA4: 測定IDをここに入れる -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4PKQ9Y95Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Z4PKQ9Y95Q');
+    </script>
+  </head>
+  <body>
+    <nav class="crumbs" aria-label="パンくず"><a href="../index.html">トップ</a> ／ <a href="index.html">記事一覧</a> ／ スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する</nav>
+    <main class="article-body">
+<h1>スターバックスの「先に注文して、店では受け取るだけ」を、ECの買う手順に転用する</h1>
+<p>結論から言うと、買う人がやめる理由は、商品が悪いことだけではありません。「並ぶ」「待つ」「その場で迷う」という手間が残っていることも理由です。スターバックス（コーヒーの店）は、注文と支払いを来店前に済ませ、店では受け取るだけにしました。大事なのは、専用のアプリ（スマホの道具）を作ることではありません。決めることと払うことを「先」に移し、受け取るときの仕事を「受け取るだけ」に減らすことです。その分け方は、ネットショップの事前注文や予約販売にも使えます。</p>
+<h1>①元の事例（アメリカのコーヒーの店）</h1>
+<p>スターバックスには「Mobile Order &amp; Pay（モバイルオーダー、先にスマホで注文して払う仕組み）」があります。流れは大きく3つです。</p>
+<ul><li>来る前に、スマホで店と商品を選び、支払いまで済ませる</li><li>店は、受け取りの目安に合わせて用意する</li><li>買う人は店に着いたら、受け取り場所で商品を受け取るだけにする</li></ul>
+<p>スターバックスの投資家向け資料（会社の数字を投資する人に伝える資料）によると、アメリカの直営店では、この先に注文する形が、注文全体の31％を占める時期が続いています（2025年第1四半期の資料、2024年12月29日時点の数字）。3件に1件は、レジで注文していないということです。</p>
+<h1>②仕組みの分解</h1>
+<p>「決める・払う」を来る前に移し、店でやることを「受け取るだけ」に減らして、並ぶ時間とその場で迷う時間を消している。</p>
+<h1>③ECへの転用レシピ</h1>
+<p>ネットショップにはレジの行列はありません。でも、似た手間はあります。今週やれる順番は次のとおりです。</p>
+<ol><li>一番の手間を1つだけ見つける：買う人が途中でやめる場所を確かめる。例として、送料が最後まで分からない、届く日が選べない、贈り物の包み方がその場で決められない、などです。直すのは全部ではなく、まず1つだけです</li><li>決めることを前に移す：届く日の希望、包み方、名前入れの文字など、買った後に聞いていることを、買う前に選べる形にする。聞く順番を後ろから前に変えるだけでも、手間は減ります</li><li>予約と取り置きを小さく始める：人気商品や季節の商品は、入る数が決まった時点で「予約できます」と先に知らせる。お金を先にもらう形が重い店は、まず「取り置きの申し込み」だけでもよいです</li><li>受け取り側の目安を数字で言う：「いつまでに注文すれば、いつ届くか」を1行で書く。先に注文した人が一番知りたいのは、正確な時刻ではなく「間に合うかどうか」です</li><li>注文が来た後の連絡を段階で出す：受け付けた／用意している／送った、の3段階で知らせる。先に払った人ほど、途中が分からない時間が不安になります</li></ol>
+<p>想定例として、焼き菓子店が週末だけ作る詰め合わせについて、金曜までに申し込めば土曜に送れることを先に書き、包み方も申し込みのときに選べるようにする、という形が典型です。新しい道具は入れていません。聞く順番と知らせる順番を変えただけです。</p>
+<h1>④そのまま真似ると失敗する点</h1>
+<p>そのまま真似ると失敗します。注意点は3つあります。</p>
+<ul><li>用意する側が追いつかない形にしない。先に注文を受けるほど、作る・包む・送る仕事は同じ時間に集まります。受けられる数を先に決め、その数で締め切ることが、この仕組みの一部です。締め切りがない予約は、遅れのもとになります</li><li>専用のアプリを作ろうとしない。スターバックスの要点は道具ではなく順番です。小さな店は、今ある注文の画面と連絡の文面で、決めることを前に移すだけで十分です</li><li>先に払う理由を言わないと、申し込みは増えない。「先に選んでもらうと、用意が間に合います」「数に限りがあるので、先の申し込みから確保します」など、買う人にも得がある理由を1行で添えます</li></ul>
+<h1>⑤藤井判定（案）</h1>
+<p>やる価値あり。買う手間を減らす話は、値引きより先にやるべきことです。特に、届く日・包み方・名前入れのように「買った後に聞いていること」を前に移すのは、お金がかからず、今週から変えられます。ただし、受けられる数で締め切る決まりとセットでないと、店の側が苦しくなります。</p>
+<p>※この判定は案です。本運用では藤井さんの一言／実測結果に差し替える前提で載せています。</p>
+<p>関連する記事と道具箱も<a href="../articles/tenyo-dominos-tracker.html">あわせてどうぞ。→ ドミノ・ピザの「ピザトラッカー」を、ECの発送連絡に転用する</a>→ 問い合わせで買うのをやめる人を減らす：<a href="../articles/faq-page.html">よくある質問ページの作り方</a>→ 初回購入につながらない（<a href="../nayami/shokai.html">初めての人の不安を消す）</a></p>
+<p>相談窓口：info@reiclam.com</p>
+      <p class="source-note">最終確認日：2026年11月26日（プラットフォームの仕様・規約は変わることがあります。最新情報は各公式の案内でご確認ください）</p>
+      <div class="article-cta">
+        <p><strong>悩み別の道具箱</strong>：指示文と手順は<a href="../index.html">トップページ</a>の悩み別ページにまとめています。自分のエージェントにやらせてみた結果を持ってきていただければ、その先の判断から一緒に考えます。</p>
+        <p>相談窓口：<a href="mailto:info@reiclam.com">info@reiclam.com</a></p>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <p>AI増客 ─ EC増客の相談室</p>
+      <p>AIエージェントは、手段です。目的は、お客さんの幸せです。</p>
+      <p>運営：レイクラム合同会社</p>
+    </footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var box = btn.closest('.prompt-box');
+    var text = box.querySelector('.prompt-text').innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      box.querySelector('.copied').hidden = false;
+      if (typeof gtag === 'function') gtag('event','prompt_copy',{worry:'article',prompt_title:document.title,location:'article'}); gtag('event','helped_action',{site:'ai-zoukyaku',action_type:'prompt_copy'});
+    });
+  });
+});
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+  a.addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event','consult_click',{location:'article'}); });
+});
+</script>
+
+  </body>
+</html>
