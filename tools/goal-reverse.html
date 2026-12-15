@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目標逆算 ─ 月商100万円を300万円にするには？｜AI増客</title>
+<meta name="description" content="月商目標から逆算して、アクセス・買われる率・1回の金額のどの組み合わせで届くかを示す計算道具。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AI増客">
+<meta property="og:title" content="目標逆算 ─ 月商100万円を300万円にするには？｜AI増客"><meta property="og:description" content="月商目標から逆算して、アクセス・買われる率・1回の金額のどの組み合わせで届くかを示す計算道具。">
+<meta property="og:url" content="https://ai-zoukyaku.com/tools/goal-reverse.html"><meta property="og:image" content="https://ai-zoukyaku.com/assets/ogp.jpg">
+<link rel="canonical" href="https://ai-zoukyaku.com/tools/goal-reverse.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4PKQ9Y95Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z4PKQ9Y95Q');
+function helped(t){try{gtag('event','helped_action',{site:'ai-zoukyaku',action_type:t});gtag('event',t,{location:'tool'});}catch(e){}}</script>
+<style>
+:root{--bg:#fff;--soft:#f6f4f1;--ink:#26221e;--muted:#6f6a63;--line:#e3ded6;--acc:#e04e26;--acc-d:#c23f1e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--acc-d)}
+.crumbs{padding:18px 0 0;font-size:.88rem;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.35;margin:14px 0 10px}
+h2{font-size:1.3rem;margin:34px 0 12px;border-left:6px solid var(--acc);padding-left:12px}
+.lead{color:var(--muted);max-width:720px}
+.q-label{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;padding:4px 12px}
+.answer{background:var(--soft);border-top:8px solid var(--acc);padding:22px;margin:22px 0}
+.answer .big{font-size:clamp(1.9rem,6vw,3rem);font-weight:900;color:var(--acc-d);line-height:1.2}
+.answer .unit{font-size:1rem;font-weight:700}
+.scenarios{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.scen{cursor:pointer;font-family:inherit;font-weight:700;background:#fff;border:2px solid var(--line);padding:10px 16px;min-height:44px;font-size:.95rem}
+.scen[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+details{border:2px solid var(--line);padding:14px 18px;margin:16px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+label{font-size:.88rem;font-weight:700;display:block}
+input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
+.opt{display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;background:#fff;border:2px solid var(--line);padding:13px 16px;font-weight:700;font-size:.98rem;min-height:50px;margin-bottom:10px}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:#fdf1ec}
+.note{font-size:.86rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0}
+.card{border:2px solid var(--line);border-top:8px solid var(--acc);padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.93rem}.card a{margin-top:auto;font-weight:800}
+.stage{font-size:.78rem;font-weight:800;color:var(--acc-d)}
+footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.85rem}
+.prompt-box{background:var(--soft);border:2px solid var(--line);padding:16px 18px;white-space:pre-wrap;font-size:.93rem;line-height:1.75}
+</style></head><body>
+<div class="wrap"><nav class="crumbs"><a href="../">AI増客トップ</a> ／ <a href="./">経営判断の道具</a> ／ 目標逆算 ─ 月商100万円を300万円にするには？</nav>
+<p class="q-label">店長の問い</p>
+<h1>月商100万円を300万円にするには？</h1>
+<p class="lead">売上は「アクセス × 買われる率 × 1回の金額」。3倍は、1つの数字を3倍にするのではなく、3つの数字の掛け算で作ります。例の店で計算した組み合わせを置きます。</p>
+<div class="answer"><p class="unit">いちばん現実的な組み合わせ（例）</p><div class="big" id="combo"></div><p id="detail"></p></div>
+<details open><summary>自店の数字に替える</summary><div class="fields">
+<label>いまの月商（円）<input id="now" type="number" value="1000000"></label>
+<label>目標の月商（円）<input id="goal" type="number" value="3000000"></label>
+<label>いまの買われる率（%）<input id="cvr" type="number" value="1.5"></label>
+<label>いまの1回の金額（円）<input id="aov" type="number" value="6000"></label>
+</div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function num(id){return parseFloat(document.getElementById(id).value)||0}
+
+function calc(){const now=num('now'),goal=num('goal'),cvr=num('cvr'),aov=num('aov');if(!now||!goal||!cvr||!aov)return;
+const times=goal/now,access=now/(cvr/100)/aov;
+const f=Math.cbrt(times);
+document.getElementById('combo').textContent='3つを各 '+(Math.round(f*100)/100)+' 倍';
+document.getElementById('detail').textContent='いまのアクセスは月 約'+yen(access).replace('円','')+' 回。目標は売上が '+(Math.round(times*10)/10)+' 倍です。均等に分けるなら、アクセス・買われる率・1回の金額をそれぞれ約 '+(Math.round(f*100)/100)+' 倍にする計画が、どれか1つを '+(Math.round(times*10)/10)+' 倍にするより現実的です。どの段から直すかは、売上不振の原因診断で下がっている段を確認してから決めてください。';}
+calc();
+</script>
+<p><a href="sales-cause.html">売上不振の原因診断へ</a></p>
+<section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
+<p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
+<p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
+</div><footer><div class="wrap"><p><a href="../">AI増客 ─ EC増客の相談室</a>／運営：レイクラム合同会社</p></div></footer>
+</body></html>

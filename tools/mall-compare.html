@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3大モール利益比較 ─ どのモールに出店する？｜AI増客</title>
+<meta name="description" content="楽天市場・Amazon・Yahoo!ショッピングへの出店を、自店の商品の数字で利益比較する計算道具。手数料率は各モールの公式案内で確認した自店の条件を入れて使います。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AI増客">
+<meta property="og:title" content="3大モール利益比較 ─ どのモールに出店する？｜AI増客"><meta property="og:description" content="楽天市場・Amazon・Yahoo!ショッピングへの出店を、自店の商品の数字で利益比較する計算道具。手数料率は各モールの公式案内で確認した自店の条件を入れて使います。">
+<meta property="og:url" content="https://ai-zoukyaku.com/tools/mall-compare.html"><meta property="og:image" content="https://ai-zoukyaku.com/assets/ogp.jpg">
+<link rel="canonical" href="https://ai-zoukyaku.com/tools/mall-compare.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4PKQ9Y95Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z4PKQ9Y95Q');
+function helped(t){try{gtag('event','helped_action',{site:'ai-zoukyaku',action_type:t});gtag('event',t,{location:'tool'});}catch(e){}}</script>
+<style>
+:root{--bg:#fff;--soft:#f6f4f1;--ink:#26221e;--muted:#6f6a63;--line:#e3ded6;--acc:#e04e26;--acc-d:#c23f1e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--acc-d)}
+.crumbs{padding:18px 0 0;font-size:.88rem;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.35;margin:14px 0 10px}
+h2{font-size:1.3rem;margin:34px 0 12px;border-left:6px solid var(--acc);padding-left:12px}
+.lead{color:var(--muted);max-width:720px}
+.q-label{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;padding:4px 12px}
+.answer{background:var(--soft);border-top:8px solid var(--acc);padding:22px;margin:22px 0}
+.answer .big{font-size:clamp(1.9rem,6vw,3rem);font-weight:900;color:var(--acc-d);line-height:1.2}
+.answer .unit{font-size:1rem;font-weight:700}
+.scenarios{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.scen{cursor:pointer;font-family:inherit;font-weight:700;background:#fff;border:2px solid var(--line);padding:10px 16px;min-height:44px;font-size:.95rem}
+.scen[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+details{border:2px solid var(--line);padding:14px 18px;margin:16px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+label{font-size:.88rem;font-weight:700;display:block}
+input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
+.opt{display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;background:#fff;border:2px solid var(--line);padding:13px 16px;font-weight:700;font-size:.98rem;min-height:50px;margin-bottom:10px}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:#fdf1ec}
+.note{font-size:.86rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0}
+.card{border:2px solid var(--line);border-top:8px solid var(--acc);padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.93rem}.card a{margin-top:auto;font-weight:800}
+.stage{font-size:.78rem;font-weight:800;color:var(--acc-d)}
+footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.85rem}
+.prompt-box{background:var(--soft);border:2px solid var(--line);padding:16px 18px;white-space:pre-wrap;font-size:.93rem;line-height:1.75}
+</style></head><body>
+<div class="wrap"><nav class="crumbs"><a href="../">AI増客トップ</a> ／ <a href="./">経営判断の道具</a> ／ 3大モール利益比較 ─ どのモールに出店する？</nav>
+<p class="q-label">店長の問い</p>
+<h1>どのモールに出店する？出店に総額いくらかかる？</h1>
+<p class="lead">モール選びは「売れそう」ではなく「1個売っていくら残るか」で決めます。手数料率はモール・プラン・カテゴリで変わるため、公式案内で確認した自店の率を入れる形にしています。下の率は計算例です。</p>
+<div class="answer"><p class="unit">計算例（販売価格10,000円・原価5,000円）で、1個あたりの残りが一番大きいのは</p><div class="big" id="winner"></div><p id="detail"></p>
+<p class="note">固定費（月額出店料など）を回収するには、各モールで月に何個売る必要があるかも下の表に出ます。届かない見込みなら「出ない」が正しい結論です。</p></div>
+<details open><summary>自店の数字に替える</summary><div class="fields">
+<label>販売価格（円）<input id="price" type="number" value="10000"></label>
+<label>原価（円）<input id="cost" type="number" value="5000"></label>
+<label>送料の自店負担（円）<input id="ship" type="number" value="600"></label>
+<label>広告費率（%・売上比）<input id="adr" type="number" value="5"></label>
+</div>
+<table><tr><th>モール</th><th>手数料率（%）</th><th>月額固定費（円）</th><th>1個の残り</th><th>固定費の回収に必要な月販数</th></tr>
+<tr><td>楽天市場</td><td><input id="f0" type="number" value="10"></td><td><input id="m0" type="number" value="50000"></td><td id="p0"></td><td id="n0"></td></tr>
+<tr><td>Amazon</td><td><input id="f1" type="number" value="15"></td><td><input id="m1" type="number" value="4900"></td><td id="p1"></td><td id="n1"></td></tr>
+<tr><td>Yahoo!ショッピング</td><td><input id="f2" type="number" value="10"></td><td><input id="m2" type="number" value="10000"></td><td id="p2"></td><td id="n2"></td></tr></table>
+<p><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p>
+<p class="note">手数料率・固定費はモールのプラン改定で変わります。出店判断の前に、各モールの公式の出店案内で最新の数字を確認してください（この道具の初期値は計算の仕組みを示す例です）。</p></details>
+<script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function num(id){return parseFloat(document.getElementById(id).value)||0}
+
+const NAMES=['楽天市場','Amazon','Yahoo!ショッピング'];
+function calc(){const price=num('price'),base=price-num('cost')-num('ship')-price*num('adr')/100;let best=-1e18,bi=0;
+for(let i=0;i<3;i++){const p=base-price*num('f'+i)/100;document.getElementById('p'+i).textContent=yen(p);
+document.getElementById('n'+i).textContent=p>0?Math.ceil(num('m'+i)/p)+'個':'1個の時点で赤字';if(p>best){best=p;bi=i;}}
+document.getElementById('winner').textContent=best>0?NAMES[bi]:'どのモールでも残りません';
+document.getElementById('detail').textContent=best>0?NAMES[bi]+'で1個あたり '+yen(best)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。':'価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。';}
+calc();
+</script>
+<h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限</a>／<a href="goal-reverse.html">目標逆算</a></p>
+<section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
+<p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
+<p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
+</div><footer><div class="wrap"><p><a href="../">AI増客 ─ EC増客の相談室</a>／運営：レイクラム合同会社</p></div></footer>
+</body></html>
