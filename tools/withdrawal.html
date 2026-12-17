@@ -56,7 +56,7 @@ let score={fix:0,keep:0,stop:0},picked={};
 const quiz=document.getElementById('quiz');
 Q.forEach(([t,k],i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(picked[i])return;picked[i]=1;score[k]++;b.setAttribute('aria-pressed','true');show();};quiz.appendChild(b);});
 function show(){if(Object.keys(picked).length<3)return;const r=document.getElementById('result');r.hidden=false;
-let d,w;if(score.stop>=2&&score.stop>=score.fix){d='やめる方向で、時期を決める';w='続ける理由が感情だけで、数字が2回動かなかったなら、それ以上は損失が増えるだけです。やめる時期と、在庫・契約の片付け方を決めてください。やめる判断は失敗ではなく、次の資源の確保です。';}
+let d,w;if(score.stop>=2&&score.stop>=score.fix){d='やめる方向で、時期を決める';w='続ける理由が感情だけで、数字が2回動かなかったなら、それ以上は損失が増えるだけです。やめる時期と、在庫・契約の片付け方を決めてください。やめる判断は次の資源の確保です。';}
 else if(score.keep>=1&&score.fix===0){d='続ける。ただし理由を記録する';w='入口としての役割があるなら続けられます。ただし、その役割が数字で見えるよう、入口経由の売上を記録し始めてください。';}
 else{d='直す手を、期限つきで1回だけ打つ';w='理由が数字で説明でき、直す手があるなら、期限（例：3か月）と成功の数字を先に決めて1回だけ打ちます。期限までに動かなければ、その時点でやめる判断に切り替えてください。';}
 document.getElementById('dir').textContent=d;document.getElementById('why').textContent=w;helped('diagnosis_completed');}

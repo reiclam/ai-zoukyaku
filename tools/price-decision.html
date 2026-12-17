@@ -55,7 +55,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <label>値上げ率（%）<input id="up" type="number" value="10"></label>
 </div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
 <h2>商戦の値引きは、ここまで</h2>
-<p>値引き限度額は「粗利がゼロになる線」ではなく「固定費と目標利益を残す線」で決めます。粗利が薄い商品ほど、10%の値引きが粗利の何割を消すかは大きい。値引き率が粗利率を超えたら、その商品は売れば売るほど赤字です。</p>
+<p>値引き限度額は「固定費と目標利益を残す線」で決めます。粗利が薄い商品ほど、10%の値引きが粗利の何割を消すかは大きい。値引き率が粗利率を超えたら、その商品は売れば売るほど赤字です。</p>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}

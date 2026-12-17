@@ -58,7 +58,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <label>月の固定費（円）<input id="fixed" type="number" value="400000"></label>
 </div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
 <h2>計算の考え方</h2>
-<p>広告費上限 ＝ 売上 × 粗利率 − 固定費。損益分岐ROAS ＝ 100 ÷ 粗利率（%）。粗利率35%なら、ROAS 286%が損益分岐です。いまの広告のROASがこれより低いなら、答えは「増やす」ではなく「広告を絞るか、粗利を上げる」が先です。<b>広告を出さない・減らすも、正規の結論です。</b></p>
+<p>広告費上限 ＝ 売上 × 粗利率 − 固定費。損益分岐ROAS ＝ 100 ÷ 粗利率（%）。粗利率35%なら、ROAS 286%が損益分岐です。いまの広告のROASがこれより低いなら、答えは「広告を絞るか、粗利を上げる」が先です。<b>広告を出さない・減らすも、正規の結論です。</b></p>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
