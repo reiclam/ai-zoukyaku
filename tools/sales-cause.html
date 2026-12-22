@@ -47,7 +47,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <div class="wrap"><nav class="crumbs"><a href="../">AI増客トップ</a> ／ <a href="./">経営判断の道具</a> ／ 売上不振の原因診断 ─ 何から調べる？</nav>
 <p class="q-label">店長の問い</p>
 <h1>売上が前年より2割減った。何から調べる？</h1>
-<p class="lead">売上は「アクセス × 買われる率 × 1回の金額 × リピート」でできています。先月と比べて下がったものをタップしてください（分からないものは、そのままが答えです）。</p>
+<p class="lead">売上は「アクセス × 買われる率 × 1回の金額」でできています。リピート購入はこの式の外に掛ける数字ではなく、買われる率と1回の金額の中にすでに含まれています。前年の同じ月と比べて下がったものをタップしてください（分からないものは、そのままが答えです）。</p>
 <div id="quiz"></div>
 <div class="answer" id="result" hidden><p class="unit">最初に調べるのは</p><div class="big" id="first"></div><p id="why"></p><p class="note" id="order"></p></div>
 <script>
@@ -60,7 +60,7 @@ aov:["セットと送料無料ライン","単価が下がったなら、まと�
 repeat:["買った後の7日間","新規は来ているのに積み上がらない状態です。届いた日・初めて使う日・困った日に店が何をしたかが原因です。「買った後の7日間」診断へ進んでください。"],
 unknown:["数字の置き場所","原因の前に、4つの数字（アクセス・買われる率・1回の金額・リピート）を毎月同じ日に見る場所を決めることが先です。数字が見えない店は、勘で広告費を使うことになります。"]};
 function show(){const r=document.getElementById('result');r.hidden=false;document.getElementById('first').textContent=M[pick][0];document.getElementById('why').textContent=M[pick][1];
-document.getElementById('order').textContent='調べる順番の原則：売上 ＝ アクセス × 買われる率 × 1回の金額 × リピート。下がった段だけを直し、他の段は触らない。';helped('diagnosis_completed');}
+document.getElementById('order').textContent='調べる順番の原則：売上 ＝ アクセス × 買われる率 × 1回の金額。下がった段だけを直し、他の段は触らない。';helped('diagnosis_completed');}
 </script>
 <h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限の計算</a>／<a href="after-buy-7days.html">買った後の7日間 診断</a>／<a href="goal-reverse.html">目標逆算</a></p>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
