@@ -31,6 +31,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 label{font-size:.88rem;font-weight:700;display:block}
 input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+input[aria-invalid="true"]{border-color:#b3261e}
+.field-error{display:block;color:#b3261e;font-size:.82rem;font-weight:700;margin-top:6px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
 .btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
@@ -48,22 +50,45 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <p class="q-label">店長の問い</p>
 <h1>月商100万円を300万円にするには？</h1>
 <p class="lead">売上は「アクセス × 買われる率 × 1回の金額」。3倍は、3つの数字の掛け算で作ります。例の店で計算した組み合わせを置きます。</p>
-<div class="answer"><p class="unit">いちばん現実的な組み合わせ（例）</p><div class="big" id="combo"></div><p id="detail"></p></div>
+<div class="answer"><p class="unit">3つを均等に分けた場合の組み合わせ（例・仮定）</p><div class="big" id="combo"></div><p id="detail"></p></div>
 <details open><summary>自店の数字に替える</summary><div class="fields">
-<label>いまの月商（円）<input id="now" type="number" value="1000000"></label>
-<label>目標の月商（円）<input id="goal" type="number" value="3000000"></label>
-<label>いまの買われる率（%）<input id="cvr" type="number" value="1.5"></label>
-<label>いまの1回の金額（円）<input id="aov" type="number" value="6000"></label>
-</div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
+<label>いまの月商（円）<input id="now" type="number" value="1000000" aria-describedby="err-now"><span class="field-error" id="err-now" hidden></span></label>
+<label>目標の月商（円）<input id="goal" type="number" value="3000000" aria-describedby="err-goal"><span class="field-error" id="err-goal" hidden></span></label>
+<label>いまの買われる率（%）<input id="cvr" type="number" value="1.5" aria-describedby="err-cvr"><span class="field-error" id="err-cvr" hidden></span></label>
+<label>いまの1回の金額（円）<input id="aov" type="number" value="6000" aria-describedby="err-aov"><span class="field-error" id="err-aov" hidden></span></label>
+</div><p style="margin-top:12px"><button class="btn" onclick="if(calc())helped('diagnosis_completed')">再計算する</button></p></details>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
 
-function calc(){const now=num('now'),goal=num('goal'),cvr=num('cvr'),aov=num('aov');if(!now||!goal||!cvr||!aov)return;
+function fieldError(id,msg){const e=document.getElementById('err-'+id),inp=document.getElementById(id);if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');}else{e.textContent='';e.hidden=true;inp.removeAttribute('aria-invalid');}}
+function r2(x){return Math.round(x*100)/100;}
+function calc(){
+const raw=id=>document.getElementById(id).value.trim();
+let ok=true;
+function pos(id,blankMsg,zeroMsg){if(raw(id)===''){fieldError(id,blankMsg);ok=false;return null;}const v=parseFloat(raw(id));if(isNaN(v)||!isFinite(v)){fieldError(id,'数字を入力してください。');ok=false;return null;}if(v<=0){fieldError(id,zeroMsg);ok=false;return null;}fieldError(id,'');return v;}
+const now=pos('now','いまの月商が未入力です。円で入力してください。','いまの月商は0より大きい金額を入力してください。');
+const goal=pos('goal','目標の月商が未入力です。円で入力してください。','目標の月商は0より大きい金額を入力してください。');
+const aov=pos('aov','1回の金額が未入力です。円で入力してください。','1回の金額は0より大きい金額を入力してください。');
+let cvr=null;
+if(raw('cvr')===''){fieldError('cvr','買われる率が未入力です。0より大きく100以下の数字を入力してください。');ok=false;}
+else{const v=parseFloat(raw('cvr'));if(isNaN(v)||!isFinite(v)){fieldError('cvr','数字を入力してください。');ok=false;}
+else if(v<=0){fieldError('cvr','買われる率は0より大きい数字を入力してください。0%では割り算ができず計算できません。');ok=false;}
+else if(v>100){fieldError('cvr','買われる率は100%以下で入力してください。購入セッション率は100%を超えません。');ok=false;}
+else{fieldError('cvr','');cvr=v;}}
+const comboEl=document.getElementById('combo'),detailEl=document.getElementById('detail');
+if(!ok){comboEl.textContent='―';detailEl.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';return false;}
 const times=goal/now,access=now/(cvr/100)/aov;
-const f=Math.cbrt(times);
-document.getElementById('combo').textContent='3つを各 '+(Math.round(f*100)/100)+' 倍';
-document.getElementById('detail').textContent='いまのアクセスは月 約'+yen(access).replace('円','')+' 回。目標は売上が '+(Math.round(times*10)/10)+' 倍です。均等に分けるなら、アクセス・買われる率・1回の金額をそれぞれ約 '+(Math.round(f*100)/100)+' 倍にする計画が、どれか1つを '+(Math.round(times*10)/10)+' 倍にするより現実的です。どの段から直すかは、売上不振の原因診断で下がっている段を確認してから決めてください。';}
+const sess='いまの推定購入セッション数は月 約'+Math.round(access).toLocaleString('ja-JP')+' 回です（月商÷（買われる率×1回の金額）による推定で、1セッション1注文と仮定しています。1セッションで複数注文がある店では、1回の金額の代わりに「月商÷購入セッション数」の平均を使ってください。セッション数・実ユーザー人数・注文数は同じものではありません）。';
+if(times===1){comboEl.textContent='目標は現状と同じです';detailEl.textContent=sess+'目標と現状が同額のため、増収の組み合わせは提示しません。現状維持の計画として使ってください。';return true;}
+if(times<1){comboEl.textContent='目標が現状を下回っています';detailEl.textContent=sess+'目標（'+yen(goal)+'）が現状（'+yen(now)+'）より小さいため、増収の組み合わせは提示しません。入力の取り違えでないか確認してください。';return true;}
+const f=Math.cbrt(times),newCvr=cvr*f;
+if(newCvr>100){const g=Math.sqrt(times);
+comboEl.textContent='均等案は提示しません（率が上限を超えます）';
+detailEl.textContent=sess+'目標は売上が '+(Math.round(times*10)/10)+' 倍です。3つ均等に分けると買われる率が '+r2(newCvr)+'% になり、上限の100%を超えるため、均等案は提示しません。仮案として、買われる率を現状の '+cvr+'% のままにするなら、残りはアクセスと1回の金額で分け、各約 '+r2(g)+' 倍（√'+(Math.round(times*100)/100)+'）が必要です。これも計算上の仮案で、実行できるかどうかは別に確認してください。';return true;}
+comboEl.textContent='3つを各 '+r2(f)+' 倍';
+detailEl.textContent=sess+'目標は売上が '+(Math.round(times*10)/10)+' 倍です。均等に分ける仮定では、アクセス・買われる率・1回の金額をそれぞれ約 '+r2(f)+' 倍にし、買われる率は '+r2(newCvr)+'% になります。均等配分は計算上の仮定で、実行可能性の根拠ではありません。どの段から直すかは、売上不振の原因診断で下がっている段を確認してから決めてください。';
+return true;}
 calc();
 </script>
 <p><a href="sales-cause.html">売上不振の原因診断へ</a></p>
