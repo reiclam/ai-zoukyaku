@@ -60,7 +60,9 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <label>広告費率（%・売上比）<input id="adr" type="number" value="5" aria-describedby="err-adr"><span class="field-error" id="err-adr" hidden></span></label>
 <label>見込み月販数（個・任意）<input id="vol" type="number" placeholder="例：10" aria-describedby="err-vol"><span class="field-error" id="err-vol" hidden></span></label>
 <label>Amazonのプラン<select id="aplan"><option value="pro" selected>大口プラン（月額4,900円・税別）</option><option value="small">小口プラン（1点あたり100円・税別）</option><option value="unknown">分からない／条件未確認</option></select></label>
+<label>Amazonの最低販売手数料（円・任意）<input id="amin" type="number" placeholder="例：30" aria-describedby="err-amin"><span class="field-error" id="err-amin" hidden></span></label>
 </div>
+<p class="note">Amazonの販売手数料には、カテゴリごとに最低額がある場合があります（例：その他のカテゴリーでは価格750円以下で5%・最低30円。2026-12-27に公式料金ページで確認）。最低額を公式に確認できた場合だけ上の欄に入力してください。その場合、販売手数料は「価格×率」と最低額の大きい方で計算します。最低額がないカテゴリでは0と入力してください（「最低料なし」として通常どおり判定します）。未入力の間、Amazonの金額は最低販売手数料を含まない概算として表示し、断定推奨の対象外（保留）にします。また販売手数料は購入者が支払う総額（商品価格＋購入者負担の送料等）にかかるため、商品価格だけで計算するこの道具の結果は概算です。正確な額は<a href="https://sell.amazon.co.jp/pricing/estimate" target="_blank" rel="noopener">Amazon公式の料金見積シミュレーター</a>で確認してください。</p>
 <p class="note">見込み月販数は全モール共通の見込みです。未入力の間は、月次利益と月次の最適モールは判定しません（1個あたりの比較だけが出ます）。</p>
 <table><tr><th>モール</th><th>手数料率（%）</th><th>月額固定費（円）</th><th>1個の残り</th><th>固定費の回収に必要な月販数</th><th>月次利益（固定費控除後）</th></tr>
 <tr><td>楽天市場</td><td><input id="f0" type="number" value="10" aria-describedby="err-f0"><span class="field-error" id="err-f0" hidden></span></td><td><input id="m0" type="number" value="50000" aria-describedby="err-m0"><span class="field-error" id="err-m0" hidden></span></td><td id="p0"></td><td id="n0"></td><td id="g0"></td></tr>
@@ -95,6 +97,9 @@ fixeds.push(range('m'+i,reqNum('m'+i,NAMES[i]+'の月額固定費が未入力で
 let vol=null;
 if(raw('vol')!==''){const v=parseFloat(raw('vol'));if(isNaN(v)||!Number.isInteger(v)||v<0){fieldError('vol','見込み月販数は0以上の整数を入力してください。月次利益を判定しない場合は空欄のままにしてください。');ok=false;}else{fieldError('vol','');vol=v;}}
 else fieldError('vol','');
+let minFee=null;
+if(raw('amin')!==''){const v=parseFloat(raw('amin'));if(isNaN(v)||v<0){fieldError('amin','Amazonの最低販売手数料は0以上の金額を入力してください。最低料がない場合は0、未確認の場合は空欄にしてください。');ok=false;}else{fieldError('amin','');minFee=v;}}
+else fieldError('amin','');
 const winnerEl=document.getElementById('winner'),detailEl=document.getElementById('detail'),monthlyEl=document.getElementById('monthly');
 if(!ok){winnerEl.textContent='―';detailEl.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';monthlyEl.textContent='―';document.getElementById('amazonPlan').textContent=AMAZON_PLAN_BASE;for(let i=0;i<3;i++){document.getElementById('p'+i).textContent='―';document.getElementById('n'+i).textContent='―';document.getElementById('g'+i).textContent='―';}return false;}
 const base=price-cost-ship-price*adr/100;
@@ -102,6 +107,7 @@ const aplan=document.getElementById('aplan').value;
 const adsBlocked=(aplan==='small'&&adr>0);
 const per=[],mon=[];
 for(let i=0;i<3;i++){let p=base-price*fees[i]/100;let fx=fixeds[i];
+if(i===1&&minFee!==null){p=base-Math.max(price*fees[1]/100,minFee);}
 if(i===1&&aplan==='small'){p=p-100;fx=0;}
 per.push(p);
 if(i===1&&aplan==='unknown'){document.getElementById('p1').textContent=fmtYen(p-100)+'〜'+fmtYen(p);document.getElementById('n1').textContent='プラン確認後に判定';}
@@ -110,22 +116,26 @@ document.getElementById('n'+i).textContent=p>0?Math.ceil(fx/p-1e-9)+'個':(Math.
 if(i===1&&aplan==='unknown'){mon.push(null);document.getElementById('g1').textContent='―（プラン未確認・保留）';}
 else if(vol===null){mon.push(null);document.getElementById('g'+i).textContent='―（月販数なし）';}
 else{const g=p*vol-fx;mon.push(g);document.getElementById('g'+i).textContent=fmtSigned(g);}}
-const perCand=per.map((p,i)=>(i===1&&aplan==='unknown')?null:p);
+const minUnknown=(minFee===null);
+const perCand=per.map((p,i)=>(i===1&&(aplan==='unknown'||minUnknown))?null:p);
 const bestPer=Math.max.apply(null,perCand.filter(v=>v!==null));
+const perNote=(aplan==='unknown'?' Amazonはプラン未確認のため、この判定から除いています。':'')+(minUnknown?' Amazonは最低販売手数料が未確認のため概算表示で、断定推奨の対象外（保留）です。':'');
 if(bestPer>0){const tops=perCand.map((p,i)=>p===bestPer?i:-1).filter(i=>i>=0);
 winnerEl.textContent=tops.map(i=>NAMES[i]).join('・')+(tops.length>1?'（同額）':'');
-detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+fmtYen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。'+(aplan==='unknown'?' Amazonはプラン未確認のため、この判定から除いています。':'');}
+detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+fmtYen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。'+perNote;}
 else{winnerEl.textContent='どのモールでも残りません';
-detailEl.textContent='価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。'+(aplan==='unknown'?' Amazonはプラン未確認のため、この判定から除いています。':'');}
-const perPro=base-price*fees[1]/100;
-document.getElementById('amazonPlan').textContent=AMAZON_PLAN_BASE+(vol===null?'':' いまの見込み月販数 '+vol+' 個では、Amazonの月次利益は大口プランで '+fmtSigned(perPro*vol-fixeds[1])+'、小口プランで '+fmtSigned((perPro-100)*vol)+' です（いずれも税別・販売手数料別）。')+(adsBlocked?' 広告費率が入力されています。小口プランでは広告等の機能が使えない場合があるため、広告利用を前提にした小口プランは月次の推奨判定から除いています。公式条件を確認してください。':'');
+detailEl.textContent='価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。'+perNote;}
+const perPro=(minFee===null?base-price*fees[1]/100:base-Math.max(price*fees[1]/100,minFee));
+const minNote=(minFee===null?' 最低販売手数料は未入力のため、Amazonの金額は最低料を含まない概算です。正確な額は公式の料金見積シミュレーターで確認してください。':(minFee===0?' 最低販売手数料は「なし（0円）」として計算しています。':(minFee>price*fees[1]/100?' 最低販売手数料 '+yen(minFee)+' が率で計算した額より大きいため、最低額の方で計算しています。':' 最低販売手数料 '+yen(minFee)+' を考慮済みです（この価格では率で計算した額の方が大きいため、結果は変わりません）。')));
+document.getElementById('amazonPlan').textContent=AMAZON_PLAN_BASE+(vol===null?'':' いまの見込み月販数 '+vol+' 個では、Amazonの月次利益は大口プランで '+fmtSigned(perPro*vol-fixeds[1])+'、小口プランで '+fmtSigned((perPro-100)*vol)+' です（いずれも税別・販売手数料別）。')+(adsBlocked?' 広告費率が入力されています。小口プランでは広告等の機能が使えない場合があるため、広告利用を前提にした小口プランは月次の推奨判定から除いています。公式条件を確認してください。':'')+minNote;
 if(vol===null){monthlyEl.textContent='見込み月販数が未入力のため、月次の最適モールは判定しません。月販数を入力すると、各モールの月次利益（固定費控除後）と、月次で一番大きいモール（同額の場合は併記）が出ます。';}
-else{const monCand=mon.map((g,i)=>(i===1&&(aplan==='unknown'||adsBlocked))?null:g);
+else{const monCand=mon.map((g,i)=>(i===1&&(aplan==='unknown'||adsBlocked||minUnknown))?null:g);
 const judged=monCand.filter(v=>v!==null);
 const bestMon=Math.max.apply(null,judged);
-const lines=NAMES.map((n,i)=>mon[i]===null?n+'：―（プラン未確認・保留）':(i===1&&adsBlocked?n+'：'+fmtSigned(mon[i])+'（理論上の仮計算・広告利用条件が合わない場合は推奨対象外）':n+'：'+fmtSigned(mon[i]))).join('／');
-const hasExcl=(aplan==='unknown'||adsBlocked);
-const exclNote=(aplan==='unknown'?'（Amazonはプラン未確認のため保留で、判定から除いています）':(adsBlocked?'（Amazonは広告利用を前提にできないため推奨判定から除いています）':''));
+const lines=NAMES.map((n,i)=>mon[i]===null?n+'：―（プラン未確認・保留）':(i===1&&adsBlocked?n+'：'+fmtSigned(mon[i])+'（理論上の仮計算・広告利用条件が合わない場合は推奨対象外）':(i===1&&minUnknown?n+'：'+fmtSigned(mon[i])+'（概算・最低販売手数料を含まない）':n+'：'+fmtSigned(mon[i])))).join('／');
+const hasExcl=(aplan==='unknown'||adsBlocked||minUnknown);
+const exclReasons=[];if(aplan==='unknown')exclReasons.push('プラン未確認のため保留');if(adsBlocked)exclReasons.push('広告利用を前提にできないため推奨判定から除外');if(minUnknown)exclReasons.push('最低販売手数料が未確認のため概算表示で断定推奨の対象外');
+const exclNote=hasExcl?'（Amazonは'+exclReasons.join('／')+'）':'';
 if(bestMon<=0){monthlyEl.textContent=hasExcl?('月販数 '+vol+' 個では、'+lines+'。判定対象のモールの月次利益は全て0円以下で、その対象だけでは出店見送りが結論です。ただしAmazonは保留のため、この結論には含めていません。Amazonの条件が決まれば、全体の結論は変わり得ます。'):('月販数 '+vol+' 個では、'+lines+'。全モールの月次利益が0円以下のため、この条件では出店見送りが結論です。');}
 else{const tops=monCand.map((g,i)=>g===bestMon?i:-1).filter(i=>i>=0);
 monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。月次利益が一番大きいのは '+tops.map(i=>NAMES[i]).join('・')+' です'+(tops.length>1?'（同額）':'')+'。'+exclNote;}}
