@@ -107,7 +107,7 @@ per.push(p);
 if(i===1&&aplan==='unknown'){document.getElementById('p1').textContent=fmtYen(p-100)+'〜'+fmtYen(p);document.getElementById('n1').textContent='プラン確認後に判定';}
 else{document.getElementById('p'+i).textContent=fmtYen(p);
 document.getElementById('n'+i).textContent=p>0?Math.ceil(fx/p-1e-9)+'個':(Math.abs(p)<1e-12?(fx===0?'収支均衡（固定費も0円）':'回収不可（1個の残りが0円）'):'1個の時点で赤字');}
-if(i===1&&aplan==='unknown'){mon.push(null);document.getElementById('g1').textContent='―（プラン未確認）';}
+if(i===1&&aplan==='unknown'){mon.push(null);document.getElementById('g1').textContent='―（プラン未確認・保留）';}
 else if(vol===null){mon.push(null);document.getElementById('g'+i).textContent='―（月販数なし）';}
 else{const g=p*vol-fx;mon.push(g);document.getElementById('g'+i).textContent=fmtSigned(g);}}
 const perCand=per.map((p,i)=>(i===1&&aplan==='unknown')?null:p);
@@ -123,9 +123,10 @@ if(vol===null){monthlyEl.textContent='見込み月販数が未入力のため、
 else{const monCand=mon.map((g,i)=>(i===1&&(aplan==='unknown'||adsBlocked))?null:g);
 const judged=monCand.filter(v=>v!==null);
 const bestMon=Math.max.apply(null,judged);
-const lines=NAMES.map((n,i)=>mon[i]===null?n+'：―（プラン未確認）':n+'：'+fmtSigned(mon[i])).join('／');
-const exclNote=(aplan==='unknown'?'（Amazonはプラン未確認のため判定から除いています）':(adsBlocked?'（Amazonは広告利用を前提にできないため推奨判定から除いています）':''));
-if(bestMon<=0){monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。判定対象のモールの月次利益が全て0円以下のため、この条件では出店見送りが結論です。'+exclNote;}
+const lines=NAMES.map((n,i)=>mon[i]===null?n+'：―（プラン未確認・保留）':(i===1&&adsBlocked?n+'：'+fmtSigned(mon[i])+'（理論上の仮計算・広告利用条件が合わない場合は推奨対象外）':n+'：'+fmtSigned(mon[i]))).join('／');
+const hasExcl=(aplan==='unknown'||adsBlocked);
+const exclNote=(aplan==='unknown'?'（Amazonはプラン未確認のため保留で、判定から除いています）':(adsBlocked?'（Amazonは広告利用を前提にできないため推奨判定から除いています）':''));
+if(bestMon<=0){monthlyEl.textContent=hasExcl?('月販数 '+vol+' 個では、'+lines+'。判定対象のモールの月次利益は全て0円以下で、その対象だけでは出店見送りが結論です。ただしAmazonは保留のため、この結論には含めていません。Amazonの条件が決まれば、全体の結論は変わり得ます。'):('月販数 '+vol+' 個では、'+lines+'。全モールの月次利益が0円以下のため、この条件では出店見送りが結論です。');}
 else{const tops=monCand.map((g,i)=>g===bestMon?i:-1).filter(i=>i>=0);
 monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。月次利益が一番大きいのは '+tops.map(i=>NAMES[i]).join('・')+' です'+(tops.length>1?'（同額）':'')+'。'+exclNote;}}
 return true;}
