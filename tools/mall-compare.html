@@ -31,6 +31,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 label{font-size:.88rem;font-weight:700;display:block}
 input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+input[aria-invalid="true"]{border-color:#b3261e}
+.field-error{display:block;color:#b3261e;font-size:.82rem;font-weight:700;margin-top:6px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
 .btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
@@ -49,29 +51,68 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <h1>どのモールに出店する？出店に総額いくらかかる？</h1>
 <p class="lead">モール選びは「1個売っていくら残るか」で決めます。手数料率はモール・プラン・カテゴリで変わるため、公式案内で確認した自店の率を入れる形にしています。下の率は計算例です。</p>
 <div class="answer"><p class="unit">計算例（販売価格10,000円・原価5,000円）で、1個あたりの残りが一番大きいのは</p><div class="big" id="winner"></div><p id="detail"></p>
-<p class="note">固定費（月額出店料など）を回収するには、各モールで月に何個売る必要があるかも下の表に出ます。届かない見込みなら「出ない」が正しい結論です。</p></div>
+<p class="unit" style="margin-top:18px">見込み月販数で比べた月次利益（固定費控除後）</p><p id="monthly"></p>
+<p class="note">固定費（月額出店料など）を回収するには、各モールで月に何個売る必要があるかも下の表に出ます。届かない見込みなら「出ない」が正しい結論です。1個あたりの残りと月次利益は別の物差しです（固定費が違うため、順位が入れ替わります）。</p></div>
 <details open><summary>自店の数字に替える</summary><div class="fields">
-<label>販売価格（円）<input id="price" type="number" value="10000"></label>
-<label>原価（円）<input id="cost" type="number" value="5000"></label>
-<label>送料の自店負担（円）<input id="ship" type="number" value="600"></label>
-<label>広告費率（%・売上比）<input id="adr" type="number" value="5"></label>
+<label>販売価格（円）<input id="price" type="number" value="10000" aria-describedby="err-price"><span class="field-error" id="err-price" hidden></span></label>
+<label>原価（円）<input id="cost" type="number" value="5000" aria-describedby="err-cost"><span class="field-error" id="err-cost" hidden></span></label>
+<label>送料の自店負担（円）<input id="ship" type="number" value="600" aria-describedby="err-ship"><span class="field-error" id="err-ship" hidden></span></label>
+<label>広告費率（%・売上比）<input id="adr" type="number" value="5" aria-describedby="err-adr"><span class="field-error" id="err-adr" hidden></span></label>
+<label>見込み月販数（個・任意）<input id="vol" type="number" placeholder="例：10" aria-describedby="err-vol"><span class="field-error" id="err-vol" hidden></span></label>
 </div>
-<table><tr><th>モール</th><th>手数料率（%）</th><th>月額固定費（円）</th><th>1個の残り</th><th>固定費の回収に必要な月販数</th></tr>
-<tr><td>楽天市場</td><td><input id="f0" type="number" value="10"></td><td><input id="m0" type="number" value="50000"></td><td id="p0"></td><td id="n0"></td></tr>
-<tr><td>Amazon</td><td><input id="f1" type="number" value="15"></td><td><input id="m1" type="number" value="4900"></td><td id="p1"></td><td id="n1"></td></tr>
-<tr><td>Yahoo!ショッピング</td><td><input id="f2" type="number" value="10"></td><td><input id="m2" type="number" value="10000"></td><td id="p2"></td><td id="n2"></td></tr></table>
-<p><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p>
+<p class="note">見込み月販数は全モール共通の見込みです。未入力の間は、月次利益と月次の最適モールは判定しません（1個あたりの比較だけが出ます）。</p>
+<table><tr><th>モール</th><th>手数料率（%）</th><th>月額固定費（円）</th><th>1個の残り</th><th>固定費の回収に必要な月販数</th><th>月次利益（固定費控除後）</th></tr>
+<tr><td>楽天市場</td><td><input id="f0" type="number" value="10" aria-describedby="err-f0"><span class="field-error" id="err-f0" hidden></span></td><td><input id="m0" type="number" value="50000" aria-describedby="err-m0"><span class="field-error" id="err-m0" hidden></span></td><td id="p0"></td><td id="n0"></td><td id="g0"></td></tr>
+<tr><td>Amazon</td><td><input id="f1" type="number" value="15" aria-describedby="err-f1"><span class="field-error" id="err-f1" hidden></span></td><td><input id="m1" type="number" value="4900" aria-describedby="err-m1"><span class="field-error" id="err-m1" hidden></span></td><td id="p1"></td><td id="n1"></td><td id="g1"></td></tr>
+<tr><td>Yahoo!ショッピング</td><td><input id="f2" type="number" value="10" aria-describedby="err-f2"><span class="field-error" id="err-f2" hidden></span></td><td><input id="m2" type="number" value="10000" aria-describedby="err-m2"><span class="field-error" id="err-m2" hidden></span></td><td id="p2"></td><td id="n2"></td><td id="g2"></td></tr></table>
+<p><button class="btn" onclick="if(calc())helped('diagnosis_completed')">再計算する</button></p>
 <p class="note">手数料率・固定費はモールのプラン改定で変わります。出店判断の前に、各モールの公式の出店案内で最新の数字を確認してください（この道具の初期値は計算の仕組みを示す例です）。</p></details>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
 
 const NAMES=['楽天市場','Amazon','Yahoo!ショッピング'];
-function calc(){const price=num('price'),base=price-num('cost')-num('ship')-price*num('adr')/100;let best=-1e18,bi=0;
-for(let i=0;i<3;i++){const p=base-price*num('f'+i)/100;document.getElementById('p'+i).textContent=yen(p);
-document.getElementById('n'+i).textContent=p>0?Math.ceil(num('m'+i)/p)+'個':'1個の時点で赤字';if(p>best){best=p;bi=i;}}
-document.getElementById('winner').textContent=best>0?NAMES[bi]:'どのモールでも残りません';
-document.getElementById('detail').textContent=best>0?NAMES[bi]+'で1個あたり '+yen(best)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。':'価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。';}
+function fieldError(id,msg){const e=document.getElementById('err-'+id),inp=document.getElementById(id);if(!e||!inp)return;if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');}else{e.textContent='';e.hidden=true;inp.removeAttribute('aria-invalid');}}
+function fmtSigned(n){return (n>0?'+':'')+yen(n);}
+function calc(){
+const raw=id=>document.getElementById(id).value.trim();
+let ok=true;
+function reqNum(id,blankMsg){if(raw(id)===''){fieldError(id,blankMsg);ok=false;return null;}const v=parseFloat(raw(id));if(isNaN(v)){fieldError(id,'数字を入力してください。');ok=false;return null;}fieldError(id,'');return v;}
+function range(id,v,min,max,msg){if(v===null)return null;if(v<min||v>max){fieldError(id,msg);ok=false;return null;}return v;}
+const price=range('price',reqNum('price','販売価格が未入力です。販売価格を円で入力してください。'),0.000001,Infinity,'販売価格は0より大きい金額を入力してください。');
+const cost=range('cost',reqNum('cost','原価が未入力です。原価を円で入力してください（ない場合は0）。'),0,Infinity,'原価は0以上の金額を入力してください。マイナスの費用は計算に入れません。');
+const ship=range('ship',reqNum('ship','送料の自店負担が未入力です。円で入力してください（負担がない場合は0）。'),0,Infinity,'送料は0以上の金額を入力してください。マイナスの費用は計算に入れません。');
+const adr=range('adr',reqNum('adr','広告費率が未入力です。0〜100の数字を入力してください。'),0,100,'広告費率は0〜100の範囲で入力してください。');
+const fees=[],fixeds=[];
+for(let i=0;i<3;i++){
+fees.push(range('f'+i,reqNum('f'+i,NAMES[i]+'の手数料率が未入力です。空欄は0%として計算しません。公式案内で確認した率を入力してください。'),0,100,NAMES[i]+'の手数料率は0〜100の範囲で入力してください。マイナスの手数料は利益に加算しません。'));
+fixeds.push(range('m'+i,reqNum('m'+i,NAMES[i]+'の月額固定費が未入力です。円で入力してください（ない場合は0）。'),0,Infinity,NAMES[i]+'の月額固定費は0以上の金額を入力してください。'));
+}
+let vol=null;
+if(raw('vol')!==''){const v=parseFloat(raw('vol'));if(isNaN(v)||!Number.isInteger(v)||v<0){fieldError('vol','見込み月販数は0以上の整数を入力してください。月次利益を判定しない場合は空欄のままにしてください。');ok=false;}else{fieldError('vol','');vol=v;}}
+else fieldError('vol','');
+const winnerEl=document.getElementById('winner'),detailEl=document.getElementById('detail'),monthlyEl=document.getElementById('monthly');
+if(!ok){winnerEl.textContent='―';detailEl.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';monthlyEl.textContent='―';for(let i=0;i<3;i++){document.getElementById('p'+i).textContent='―';document.getElementById('n'+i).textContent='―';document.getElementById('g'+i).textContent='―';}return false;}
+const base=price-cost-ship-price*adr/100;
+const per=[],mon=[];
+for(let i=0;i<3;i++){const p=base-price*fees[i]/100;per.push(p);
+document.getElementById('p'+i).textContent=yen(p);
+document.getElementById('n'+i).textContent=p>0?Math.ceil(fixeds[i]/p)+'個':'1個の時点で赤字';
+if(vol===null){mon.push(null);document.getElementById('g'+i).textContent='―（月販数なし）';}
+else{const g=p*vol-fixeds[i];mon.push(g);document.getElementById('g'+i).textContent=fmtSigned(g);}}
+const bestPer=Math.max.apply(null,per);
+if(bestPer>0){const tops=per.map((p,i)=>p===bestPer?i:-1).filter(i=>i>=0);
+winnerEl.textContent=tops.map(i=>NAMES[i]).join('・')+(tops.length>1?'（同額）':'');
+detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+yen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。';}
+else{winnerEl.textContent='どのモールでも残りません';
+detailEl.textContent='価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。';}
+if(vol===null){monthlyEl.textContent='見込み月販数が未入力のため、月次の最適モールは判定しません。月販数を入力すると、各モールの月次利益（固定費控除後）と、月次で一番大きいモール（同額の場合は併記）が出ます。';}
+else{const bestMon=Math.max.apply(null,mon);
+const lines=NAMES.map((n,i)=>n+'：'+fmtSigned(mon[i])).join('／');
+if(bestMon<=0){monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。全モールの月次利益が0円以下のため、この条件では出店見送りが結論です。';}
+else{const tops=mon.map((g,i)=>g===bestMon?i:-1).filter(i=>i>=0);
+monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。月次利益が一番大きいのは '+tops.map(i=>NAMES[i]).join('・')+' です'+(tops.length>1?'（同額）':'')+'。';}}
+return true;}
 calc();
 </script>
 <h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限</a>／<a href="goal-reverse.html">目標逆算</a></p>
