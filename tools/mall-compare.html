@@ -66,14 +66,17 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <tr><td>Amazon</td><td><input id="f1" type="number" value="15" aria-describedby="err-f1"><span class="field-error" id="err-f1" hidden></span></td><td><input id="m1" type="number" value="4900" aria-describedby="err-m1"><span class="field-error" id="err-m1" hidden></span></td><td id="p1"></td><td id="n1"></td><td id="g1"></td></tr>
 <tr><td>Yahoo!ショッピング</td><td><input id="f2" type="number" value="10" aria-describedby="err-f2"><span class="field-error" id="err-f2" hidden></span></td><td><input id="m2" type="number" value="10000" aria-describedby="err-m2"><span class="field-error" id="err-m2" hidden></span></td><td id="p2"></td><td id="n2"></td><td id="g2"></td></tr></table>
 <p><button class="btn" onclick="if(calc())helped('diagnosis_completed')">再計算する</button></p>
-<p class="note">手数料率・固定費はモールのプラン改定で変わります。出店判断の前に、各モールの公式の出店案内で最新の数字を確認してください（この道具の初期値は計算の仕組みを示す例です）。</p></details>
+<p class="note" id="amazonPlan">Amazonの月額固定費はプランで考え方が違います。小口プランは基本料が1点あたり100円（税別）、大口プランは月額4,900円（税別）で、いずれも販売手数料は別にかかり、使える機能（広告等）にも差があります。上の表のAmazonの固定費4,900円は、大口プランの例です。</p>
+<p class="note">手数料率・固定費はモールのプラン改定で変わります。入力する数字は仮の例として扱い、税別・税込を統一したうえで、各プランの公式条件を確認して自店の数字に替えてください。楽天市場の現行プランの月額は税別25,000円／65,000円／130,000円で、この道具の初期値50,000円は実在のプラン料金ではありません（計算の仕組みを示す例です）。公式料金：<a href="https://www.rakuten.co.jp/ec/plan/" target="_blank" rel="noopener">楽天市場の出店プラン</a>／<a href="https://sell.amazon.co.jp/pricing" target="_blank" rel="noopener">Amazonの料金プラン</a>／<a href="https://business-ec.yahoo.co.jp/shopping/cost/" target="_blank" rel="noopener">Yahoo!ショッピングの費用</a>。料金の変更履歴は<a href="mall-change-log.html">モール手数料の変更ログ</a>に記録しています。</p></details>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
 
 const NAMES=['楽天市場','Amazon','Yahoo!ショッピング'];
 function fieldError(id,msg){const e=document.getElementById('err-'+id),inp=document.getElementById(id);if(!e||!inp)return;if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');}else{e.textContent='';e.hidden=true;inp.removeAttribute('aria-invalid');}}
-function fmtSigned(n){return (n>0?'+':'')+yen(n);}
+function fmtYen(n){if(n!==0&&Math.round(n)===0)return (n>0?'+':'-')+'1円未満';return yen(n);}
+function fmtSigned(n){if(n!==0&&Math.round(n)===0)return (n>0?'+':'-')+'1円未満';return (n>0?'+':'')+yen(n);}
+const AMAZON_PLAN_BASE=document.getElementById('amazonPlan').textContent;
 function calc(){
 const raw=id=>document.getElementById(id).value.trim();
 let ok=true;
@@ -92,20 +95,21 @@ let vol=null;
 if(raw('vol')!==''){const v=parseFloat(raw('vol'));if(isNaN(v)||!Number.isInteger(v)||v<0){fieldError('vol','見込み月販数は0以上の整数を入力してください。月次利益を判定しない場合は空欄のままにしてください。');ok=false;}else{fieldError('vol','');vol=v;}}
 else fieldError('vol','');
 const winnerEl=document.getElementById('winner'),detailEl=document.getElementById('detail'),monthlyEl=document.getElementById('monthly');
-if(!ok){winnerEl.textContent='―';detailEl.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';monthlyEl.textContent='―';for(let i=0;i<3;i++){document.getElementById('p'+i).textContent='―';document.getElementById('n'+i).textContent='―';document.getElementById('g'+i).textContent='―';}return false;}
+if(!ok){winnerEl.textContent='―';detailEl.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';monthlyEl.textContent='―';document.getElementById('amazonPlan').textContent=AMAZON_PLAN_BASE;for(let i=0;i<3;i++){document.getElementById('p'+i).textContent='―';document.getElementById('n'+i).textContent='―';document.getElementById('g'+i).textContent='―';}return false;}
 const base=price-cost-ship-price*adr/100;
 const per=[],mon=[];
 for(let i=0;i<3;i++){const p=base-price*fees[i]/100;per.push(p);
-document.getElementById('p'+i).textContent=yen(p);
-document.getElementById('n'+i).textContent=p>0?Math.ceil(fixeds[i]/p)+'個':'1個の時点で赤字';
+document.getElementById('p'+i).textContent=fmtYen(p);
+document.getElementById('n'+i).textContent=p>0?Math.ceil(fixeds[i]/p-1e-9)+'個':(Math.abs(p)<1e-12?(fixeds[i]===0?'収支均衡（固定費も0円）':'回収不可（1個の残りが0円）'):'1個の時点で赤字');
 if(vol===null){mon.push(null);document.getElementById('g'+i).textContent='―（月販数なし）';}
 else{const g=p*vol-fixeds[i];mon.push(g);document.getElementById('g'+i).textContent=fmtSigned(g);}}
 const bestPer=Math.max.apply(null,per);
 if(bestPer>0){const tops=per.map((p,i)=>p===bestPer?i:-1).filter(i=>i>=0);
 winnerEl.textContent=tops.map(i=>NAMES[i]).join('・')+(tops.length>1?'（同額）':'');
-detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+yen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。';}
+detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+fmtYen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。';}
 else{winnerEl.textContent='どのモールでも残りません';
 detailEl.textContent='価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。';}
+document.getElementById('amazonPlan').textContent=AMAZON_PLAN_BASE+(vol===null?'':' いまの見込み月販数 '+vol+' 個では、小口プランの基本料は100円×'+vol+'個＝'+yen(100*vol)+'、大口プランは月額4,900円（いずれも税別・販売手数料別）です。');
 if(vol===null){monthlyEl.textContent='見込み月販数が未入力のため、月次の最適モールは判定しません。月販数を入力すると、各モールの月次利益（固定費控除後）と、月次で一番大きいモール（同額の場合は併記）が出ます。';}
 else{const bestMon=Math.max.apply(null,mon);
 const lines=NAMES.map((n,i)=>n+'：'+fmtSigned(mon[i])).join('／');
@@ -115,7 +119,7 @@ monthlyEl.textContent='月販数 '+vol+' 個では、'+lines+'。月次利益が
 return true;}
 calc();
 </script>
-<h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限</a>／<a href="goal-reverse.html">目標逆算</a></p>
+<h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限</a>／<a href="goal-reverse.html">目標逆算</a>／<a href="mall-change-log.html">モール手数料の変更ログ</a></p>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
 <p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
 <p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
