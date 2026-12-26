@@ -503,6 +503,7 @@ moves: {
 follow: { t: "購入後フォローの流れを作る", b: "お礼→使い方の案内→頃合いを見た再案内、の3通を定型化します。文面はエージェントに下書きさせ、温度感だけ自分で整えてください。"},
 coupon: { t: "次回クーポンと同梱物の設計", b: "同梱チラシと次回クーポンで、2回目への橋をかけます。有効期限は『2回目購入までの平均日数』に合わせるのがコツです。"},
 subsc: { t: "定期便・買い直し商品の用意", b: "消耗品や補充が必要な商品を、定期便やセットで買い直しやすくします。組み立てはエージェントに案を出させてください。"},
+subsc_improve: { t: "既にある定期購入・買い直しの周期と継続を確認して改善する", b: "新しい定期便や買い直し商品を作る提案はしません。まず注文履歴で、既にある定期購入・買い直しについて、補充周期（前回購入から次回購入までの日数）と継続状況（続けている人と止めた人の割合）を確認してください。次に、初回購入の時期で分けた集団（コホート）ごとに、2回目購入までの日数と継続率を比べて、設定した周期と実際の買い直し間隔がずれている商品から、周期の選択肢と案内のタイミングを見直します。案内は、既に同意を得ている連絡手段の範囲だけで行い、同意のない営業送信はしません。"},
 line: { t: "LINE・メルマガの定期接触", b: "使い方や季節の知らせを中心に届けます。配信案の作成はエージェントの得意分野です。"},
 vip: { t: "優良なお客さんへの先行案内", b: "いつも買ってくれるお客さんには、新商品の先行案内や小さな特典を。対象の抽出はデータ分析で裏づけを取ってください。"},
 wake: { t: "休眠中のお客さんへの掘り起こし", b: "しばらく買っていないお客さんに、近況と新商品を知らせる一度の連絡を。誰が休眠かは注文データで判定できます。"},
@@ -632,7 +633,8 @@ let top = Object.keys(scores).sort((a, b) => scores[b] - scores[a]).slice(0, 3);
 if (top.length === 0 && c.scoreMode) top = ["diff"];
 const pris = ["優先度 1", "優先度 2", "優先度 3"];
 const answerLines = c.questions.map((q, qi) => "・" + q.q + " → " + q.options[mc.answers[qi]].t).join("\n");
-const moveLines = top.map((k, i) => (i + 1) + ". " + c.moves[k].t).join("\n");
+const topMoves = top.map(k => (k === "subsc" && c.questions[2] && c.questions[2].options[mc.answers[2]] && c.questions[2].options[mc.answers[2]].t === "消耗品や定期購入がある" && c.moves.subsc_improve) ? "subsc_improve" : k);
+const moveLines = topMoves.map((k, i) => (i + 1) + ". " + c.moves[k].t).join("\n");
 const findingText = findings.length? findings.join(""): "大きな引っかかりは見当たりません。いまの進め方を保ちながら、次の手を広げる段階です。";
 const subject = encodeURIComponent("EC集客の相談（" + w.title + "）");
 const body = encodeURIComponent(
@@ -643,7 +645,7 @@ area.innerHTML =
 (c.scoreMode? '<div class="result-score"><div class="score-num">' + Math.round(total / max * 100) + '点</div><div class="score-label">商品ページ簡易スコア（100点満点）</div></div>': '') +
 '<div class="finding"><h5>' + esc(w.agent.name) + 'の所見</h5><p>' + esc(findingText) + '</p><p style="margin-top:8px">' + esc(c.closing) + '</p></div>' +
 '<h5 class="moves-h">優先度つきの打ち手</h5>' +
-'<div class="moves">' + top.map((k, i) =>
+'<div class="moves">' + topMoves.map((k, i) =>
 '<div class="move"><span class="pri">' + pris[i] + '</span><div><div class="m-title">' + esc(c.moves[k].t) + '</div><div class="m-body">' + esc(c.moves[k].b) + '</div></div></div>'
 ).join("") + '</div>' +
 '<div class="result-actions">' +
