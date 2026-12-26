@@ -2,9 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>外注・雇用の投資回収計算 ─ EC担当を雇うか、外注するか？｜AI増客</title>
-<meta name="description" content="外注費・人件費が、増える粗利で何か月で回収できるかを計算する道具。まだ頼まない・雇わない結論も出ます。">
+<meta name="description" content="月額の外注費・人件費を、毎月増える粗利で賄えるか（月間の差引と必要売上増加率）で計算する道具。まだ頼まない・雇わない結論も出ます。">
 <meta property="og:type" content="article"><meta property="og:site_name" content="AI増客">
-<meta property="og:title" content="外注・雇用の投資回収計算 ─ EC担当を雇うか、外注するか？｜AI増客"><meta property="og:description" content="外注費・人件費が、増える粗利で何か月で回収できるかを計算する道具。まだ頼まない・雇わない結論も出ます。">
+<meta property="og:title" content="外注・雇用の投資回収計算 ─ EC担当を雇うか、外注するか？｜AI増客"><meta property="og:description" content="月額の外注費・人件費を、毎月増える粗利で賄えるか（月間の差引と必要売上増加率）で計算する道具。まだ頼まない・雇わない結論も出ます。">
 <meta property="og:url" content="https://ai-zoukyaku.com/tools/outsourcing-roi.html"><meta property="og:image" content="https://ai-zoukyaku.com/assets/ogp.jpg">
 <link rel="canonical" href="https://ai-zoukyaku.com/tools/outsourcing-roi.html">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4PKQ9Y95Q"></script>
@@ -31,6 +31,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 label{font-size:.88rem;font-weight:700;display:block}
 input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+input[aria-invalid="true"]{border-color:#b3261e}
+.field-error{display:block;color:#b3261e;font-size:.85rem;font-weight:700;margin-top:6px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
 .btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
@@ -47,24 +49,50 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <div class="wrap"><nav class="crumbs"><a href="../">AI増客トップ</a> ／ <a href="./">経営判断の道具</a> ／ 外注・雇用の投資回収計算 ─ EC担当を雇うか、外注するか？</nav>
 <p class="q-label">店長の問い</p>
 <h1>ECの相談は人に頼むべき？自分でできる？</h1>
-<p class="lead">判断の物差しは「その人件費・外注費を、増える粗利で何か月で回収できるか」。例（月額20万円の外注で、月商が10%伸びる見込み）で計算した答えを置きます。</p>
-<div class="answer"><p class="unit">回収にかかる期間（例）</p><div class="big" id="payback"></div><p id="verdict"></p></div>
+<p class="lead">判断の物差しは「毎月の費用を、毎月増える粗利で賄えるか」。月額の費用は一回限りではないので、何か月で回収するかではなく、月ごとの差引で見ます。例（月額20万円の外注で、月商が10%伸びる見込み）で計算した答えを置きます。</p>
+<div class="answer"><p class="unit">月間の差引（増える粗利 − 月額の費用）</p><div class="big" id="payback"></div>
+<p>月間の増分粗利：<b id="gainval"></b>／必要売上増加率：<b id="belift"></b>（売上アップがこの率以上なら、月間の差引がプラスになります）</p>
+<p id="verdict"></p></div>
 <details open><summary>自店の数字に替える</summary><div class="fields">
-<label>外注費・人件費（月額・円）<input id="fee" type="number" value="200000"></label>
-<label>いまの月商（円）<input id="sales" type="number" value="3000000"></label>
-<label>粗利率（%）<input id="margin" type="number" value="35"></label>
-<label>期待する売上アップ（%）<input id="lift" type="number" value="10"></label>
-</div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
+<label>外注費・人件費（月額・円）<input id="fee" type="number" value="200000" aria-describedby="err-fee"><span class="field-error" id="err-fee" hidden></span></label>
+<label>いまの月商（円）<input id="sales" type="number" value="3000000" aria-describedby="err-sales"><span class="field-error" id="err-sales" hidden></span></label>
+<label>粗利率（%）<input id="margin" type="number" value="35" aria-describedby="err-margin"><span class="field-error" id="err-margin" hidden></span></label>
+<label>期待する売上アップ（%）<input id="lift" type="number" value="10" aria-describedby="err-lift"><span class="field-error" id="err-lift" hidden></span></label>
+</div><p style="margin-top:12px"><button class="btn" onclick="if(calc())helped('diagnosis_completed')">再計算する</button></p></details>
 <h2>順番の考え方</h2>
 <p>先に自分でできること（この道具箱の計算と診断、自分のAIへの指示文）で数字を揃え、その先の判断と伴走が必要になったら人に頼む——が順番です。数字が無いまま頼むと、成果の判定ができません。</p>
+<p class="note">「何か月で回収できるか」という回収期間は、一回限りの初期投資を、その後の純キャッシュフローで回収する期間を測る別の物差しです。月額の外注費・人件費のような継続費用に当てはめると、実際は毎月差引がマイナスでも回収できるように見えてしまいます。この道具では初期費用の入力欄を設けていないため、回収期間は表示しません。月次の損益分岐（同じ1か月の中で費用と粗利を比べる）で判断してください。</p>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
 
-function calc(){const fee=num('fee'),gain=num('sales')*num('lift')/100*num('margin')/100;if(!fee)return;
-if(gain<=0){document.getElementById('payback').textContent='計算できません';return;}
-const months=fee/gain;document.getElementById('payback').textContent='約 '+(Math.round(months*10)/10)+' か月分の粗利増';
-document.getElementById('verdict').textContent=months<=1?'月額の費用は、見込みどおり伸びれば1か月分の粗利増で賄える計算です。ただし見込みが外れた場合の撤退条件（何か月で見切るか）を先に決めてから契約してください。':months<=3?'回収には売上の伸びが数か月続く必要があります。まず小さく試せる範囲（期間・業務を区切る）で始めるのが安全です。':'この費用は、いまの月商と粗利では重すぎます。売上が伸びる根拠が実測で示せないなら、「まだ頼まない・雇わない」が正しい結論です。先に自店の数字を揃えてください。';}
+function fieldError(id,msg){const e=document.getElementById('err-'+id),inp=document.getElementById(id);if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');}else{e.textContent='';e.hidden=true;inp.removeAttribute('aria-invalid');}}
+function calc(){
+const raw={fee:document.getElementById('fee').value.trim(),sales:document.getElementById('sales').value.trim(),margin:document.getElementById('margin').value.trim(),lift:document.getElementById('lift').value.trim()};
+let ok=true;
+if(raw.fee===''){fieldError('fee','外注費・人件費（月額）が未入力です。毎月の費用を円で入力してください。');ok=false;}
+else if(isNaN(parseFloat(raw.fee))||parseFloat(raw.fee)<0){fieldError('fee','月額の費用は0以上の金額を入力してください。');ok=false;}
+else fieldError('fee','');
+if(raw.sales===''){fieldError('sales','いまの月商が未入力です。月の売上金額を円で入力してください。');ok=false;}
+else if(!(parseFloat(raw.sales)>0)){fieldError('sales','月商は0より大きい金額を入力してください。');ok=false;}
+else fieldError('sales','');
+if(raw.margin===''){fieldError('margin','粗利率が未入力です。0〜100の数字を入力してください（粗利がない場合は0と入力すると、その前提で計算します）。');ok=false;}
+else if(isNaN(parseFloat(raw.margin))||parseFloat(raw.margin)<0||parseFloat(raw.margin)>100){fieldError('margin','粗利率は0〜100の範囲で入力してください。');ok=false;}
+else fieldError('margin','');
+if(raw.lift===''){fieldError('lift','期待する売上アップが未入力です。見込む売上アップを%で入力してください（伸びない見込みなら0）。');ok=false;}
+else if(isNaN(parseFloat(raw.lift))||parseFloat(raw.lift)<0){fieldError('lift','売上アップは0以上の数字を入力してください。');ok=false;}
+else fieldError('lift','');
+const big=document.getElementById('payback'),verdict=document.getElementById('verdict'),gainEl=document.getElementById('gainval'),beEl=document.getElementById('belift');
+if(!ok){big.textContent='―';gainEl.textContent='―';beEl.textContent='―';verdict.textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';return false;}
+const fee=parseFloat(raw.fee),sales=parseFloat(raw.sales),margin=parseFloat(raw.margin),lift=parseFloat(raw.lift);
+const base=sales*margin/100;
+const gain=base*lift/100;
+const net=gain-fee;
+big.textContent=(net>0?'+':'')+yen(net);
+gainEl.textContent=yen(gain);
+beEl.textContent=base>0?(fee/base*100).toFixed(2)+'%':'算出不可（粗利がないため）';
+verdict.textContent=net<0?'この条件が続く限り回収できません。月額の費用は毎月かかるので、差引のマイナスは毎月積み上がります（この条件では6か月で'+yen(net*6)+'）。必要売上増加率を上回る伸びの根拠が実測で示せないなら、「まだ頼まない・雇わない」が正しい結論です。':net===0?'収支均衡です。毎月増える粗利と月額の費用がちょうど釣り合い、差引は0円です。初期費用が別にかかる場合は、それを回収する余地はありません。':'見込みどおり伸びれば、月額の費用を払っても月に'+yen(net)+'の粗利が残る計算です。ただし、これは見込みどおり伸びた場合の計算で、実利益を保証するものではありません。見込みが外れた場合の撤退条件（何か月で見切るか）を先に決めてから契約してください。';
+return true;}
 calc();
 </script>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
