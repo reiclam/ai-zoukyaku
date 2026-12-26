@@ -117,13 +117,14 @@ if(i===1&&aplan==='unknown'){mon.push(null);document.getElementById('g1').textCo
 else if(vol===null){mon.push(null);document.getElementById('g'+i).textContent='―（月販数なし）';}
 else{const g=p*vol-fx;mon.push(g);document.getElementById('g'+i).textContent=fmtSigned(g);}}
 const minUnknown=(minFee===null);
-const perCand=per.map((p,i)=>(i===1&&(aplan==='unknown'||minUnknown))?null:p);
+const amazonHeld=(aplan==='unknown'||adsBlocked||minUnknown);
+const perCand=per.map((p,i)=>(i===1&&amazonHeld)?null:p);
 const bestPer=Math.max.apply(null,perCand.filter(v=>v!==null));
-const perNote=(aplan==='unknown'?' Amazonはプラン未確認のため、この判定から除いています。':'')+(minUnknown?' Amazonは最低販売手数料が未確認のため概算表示で、断定推奨の対象外（保留）です。':'');
+const perNote=(aplan==='unknown'?' Amazonはプラン未確認のため、この判定から除いています。':'')+(adsBlocked?' Amazonは広告利用を前提にできないため、この判定から除いています。':'')+(minUnknown?' Amazonは最低販売手数料が未確認のため概算表示で、断定推奨の対象外（保留）です。':'');
 if(bestPer>0){const tops=perCand.map((p,i)=>p===bestPer?i:-1).filter(i=>i>=0);
 winnerEl.textContent=tops.map(i=>NAMES[i]).join('・')+(tops.length>1?'（同額）':'');
 detailEl.textContent=tops.map(i=>NAMES[i]).join('・')+'で1個あたり '+fmtYen(bestPer)+' が残る計算です。ただし固定費の回収に必要な販売数が、自店の見込みを超えるモールは選ばないでください。'+perNote;}
-else{winnerEl.textContent='どのモールでも残りません';
+else{winnerEl.textContent=amazonHeld?'判定対象では残りません（Amazonは保留）':'どのモールでも残りません';
 detailEl.textContent='価格・原価・送料の条件では、モールを増やす前に商品の利益構造を見直すのが先です。出店しないことも正規の結論です。'+perNote;}
 const perPro=(minFee===null?base-price*fees[1]/100:base-Math.max(price*fees[1]/100,minFee));
 const minNote=(minFee===null?' 最低販売手数料は未入力のため、Amazonの金額は最低料を含まない概算です。正確な額は公式の料金見積シミュレーターで確認してください。':(minFee===0?' 最低販売手数料は「なし（0円）」として計算しています。':(minFee>price*fees[1]/100?' 最低販売手数料 '+yen(minFee)+' が率で計算した額より大きいため、最低額の方で計算しています。':' 最低販売手数料 '+yen(minFee)+' を考慮済みです（この価格では率で計算した額の方が大きいため、結果は変わりません）。')));
