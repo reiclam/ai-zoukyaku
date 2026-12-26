@@ -31,6 +31,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 label{font-size:.88rem;font-weight:700;display:block}
 input{width:100%;padding:10px;border:2px solid var(--line);font-size:1rem;font-family:inherit;margin-top:4px}
+input[aria-invalid="true"]{border-color:#b3261e}
+.field-error{display:block;color:#b3261e;font-size:.85rem;font-weight:700;margin-top:6px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:800;border:none;cursor:pointer;padding:13px 26px;font-size:1rem;min-height:50px;text-decoration:none;font-family:inherit}
 .btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;font-size:.95rem}th{background:var(--soft)}
@@ -53,12 +55,13 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <p>損益分岐ROAS：<b id="beroas"></b>（これを下回る広告は、売れば売るほど赤字）<br>固定費を引いた後の実質上限：<b id="adreal"></b></p>
 <p class="note" id="verdict"></p></div>
 <details><summary>自店の数字に替える</summary><div class="fields">
-<label>月商（円）<input id="sales" type="number" value="3000000"></label>
-<label>粗利率（%）<input id="margin" type="number" value="35"></label>
-<label>月の固定費（円）<input id="fixed" type="number" value="400000"></label>
-</div><p style="margin-top:12px"><button class="btn" onclick="calc();helped('diagnosis_completed')">再計算する</button></p></details>
+<label>月商（円）<input id="sales" type="number" value="3000000" aria-describedby="err-sales"><span class="field-error" id="err-sales" hidden></span></label>
+<label>粗利率（%）<input id="margin" type="number" value="35" aria-describedby="err-margin"><span class="field-error" id="err-margin" hidden></span></label>
+<label>月の固定費（円）<input id="fixed" type="number" value="400000" aria-describedby="err-fixed"><span class="field-error" id="err-fixed" hidden></span></label>
+</div><p style="margin-top:12px"><button class="btn" onclick="if(calc())helped('diagnosis_completed')">再計算する</button></p></details>
 <h2>計算の考え方</h2>
 <p>広告費上限 ＝ 売上 × 粗利率 − 固定費。損益分岐ROAS ＝ 100 ÷ 粗利率（%）。粗利率35%なら、ROAS 286%が損益分岐です。いまの広告のROASがこれより低いなら、答えは「広告を絞るか、粗利を上げる」が先です。<b>広告を出さない・減らすも、正規の結論です。</b></p>
+<p class="note">注意：ここでの損益分岐ROASは、粗利率から逆算した広告費上限の目安です。広告の実績ROASは、Google広告の定義では「広告由来のコンバージョン価値 ÷ 広告費」で測ります。全店の売上をそのまま広告の成果として分子に入れないでください。また、広告費を増やすかどうかは、全体の平均ではなく増やした分（増分）のROASが損益分岐を下回らないかで判断してください。この計算は広告費の増額を勧めるものではありません。</p>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
@@ -66,12 +69,32 @@ function num(id){return parseFloat(document.getElementById(id).value)||0}
 const SC=[["月商100万円の店",1000000,35,150000],["月商300万円の店",3000000,35,400000],["月商1,000万円の店",10000000,32,1200000]];
 const box=document.getElementById('scen');
 SC.forEach(([t,s,m,f],i)=>{const b=document.createElement('button');b.className='scen';b.textContent=t;b.setAttribute('aria-pressed',i===1?'true':'false');b.onclick=()=>{box.querySelectorAll('.scen').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.getElementById('sales').value=s;document.getElementById('margin').value=m;document.getElementById('fixed').value=f;calc();};box.appendChild(b);});
-function calc(){const s=num('sales'),m=num('margin')/100,f=num('fixed');if(!s||!m)return;
-const gross=s*m,admax=gross,real=gross-f,be=100/(m*100)*100;
+function fieldError(id,msg){const e=document.getElementById('err-'+id),inp=document.getElementById(id);if(msg){e.textContent=msg;e.hidden=false;inp.setAttribute('aria-invalid','true');}else{e.textContent='';e.hidden=true;inp.removeAttribute('aria-invalid');}}
+function calc(){
+const rawSales=document.getElementById('sales').value.trim(),rawMargin=document.getElementById('margin').value.trim(),rawFixed=document.getElementById('fixed').value.trim();
+let ok=true;
+if(rawSales===''){fieldError('sales','月商が未入力です。月の売上金額を円で入力してください。');ok=false;}
+else if(!(parseFloat(rawSales)>0)){fieldError('sales','月商は0より大きい金額を入力してください。');ok=false;}
+else fieldError('sales','');
+if(rawMargin===''){fieldError('margin','粗利率が未入力です。0〜100の数字を入力してください（粗利がない場合は0と入力すると、その前提で計算します）。');ok=false;}
+else if(isNaN(parseFloat(rawMargin))||parseFloat(rawMargin)<0||parseFloat(rawMargin)>100){fieldError('margin','粗利率は0〜100の範囲で入力してください。');ok=false;}
+else fieldError('margin','');
+if(rawFixed===''){fieldError('fixed','月の固定費が未入力です。固定費を円で入力してください（ない場合は0と入力してください）。');ok=false;}
+else if(isNaN(parseFloat(rawFixed))||parseFloat(rawFixed)<0){fieldError('fixed','月の固定費は0以上の金額を入力してください。');ok=false;}
+else fieldError('fixed','');
+if(!ok){
+document.getElementById('admax').textContent='―';
+document.getElementById('beroas').textContent='―';
+document.getElementById('adreal').textContent='―';
+document.getElementById('verdict').textContent='入力を確認してください。理由と直し方は各入力欄の下に表示しています。前の計算結果は消しました。入力した数字はそのまま残してあります。';
+return false;}
+const s=parseFloat(rawSales),mv=parseFloat(rawMargin),f=parseFloat(rawFixed),m=mv/100;
+const gross=s*m,real=gross-f;
 document.getElementById('admax').textContent=yen(Math.max(real,0));
-document.getElementById('beroas').textContent=Math.round(10000/num('margin'))/100*100+'%';
+document.getElementById('beroas').textContent=mv===0?'算出不可（粗利がないため広告費を回収できない）':Math.round(10000/mv)/100*100+'%';
 document.getElementById('adreal').textContent=yen(real);
-document.getElementById('verdict').textContent=real<=0?'この条件では、広告費を出す余地がありません。先に粗利（仕入れ・価格・送料の持ち方）か固定費を見直すのが順番です。':'広告はこの上限の中で、損益分岐ROASを下回らないものだけ残してください。';}
+document.getElementById('verdict').textContent=real<=0?'この条件では、広告費を出す余地がありません。先に粗利（仕入れ・価格・送料の持ち方）か固定費を見直すのが順番です。':'広告はこの上限の中で、損益分岐ROASを下回らないものだけ残してください。';
+return true;}
 calc();
 </script>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
