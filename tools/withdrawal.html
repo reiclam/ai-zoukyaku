@@ -49,7 +49,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <h1>赤字の店舗を続けるべき？売れない商品を値下げするか、やめるか？</h1>
 <p class="lead">続ける判断にも、やめる判断にも、材料が要ります。当てはまるものをタップしてください。</p>
 <div id="quiz"></div>
-<div class="answer" id="result" hidden><p class="unit">材料が示す方向</p><div class="big" id="dir"></div><p id="why"></p></div>
+<div class="answer" id="result" hidden><p class="unit">材料が示す方向</p><div class="big" id="dir"></div><p id="why"></p><h3 style="margin:18px 0 8px">次の一歩：この結果を、自分のAIに渡す</h3><p style="margin:0 0 8px">診断はここまでが自動です。結果を持って自分のAIに相談すると、自分の店の数字に合わせた手順に直せます。</p><div class="prompt-box" id="nextPrompt"></div><p style="margin-top:12px"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('nextPrompt').innerText);helped('prompt_copy');this.textContent='コピーしました'">指示文をコピーする</button></p><p style="margin-top:10px"><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">この結果を持って相談する</a></p></div>
 <script>
 const Q=[["赤字の理由を、数字で説明できる","fix"],["直す手が決まっていて、期限も切ってある","fix"],["その店・商品から、新規客の入口になっている","keep"],["固定費を下げれば黒字になる計算がある","fix"],["理由は「もったいない」「始めたばかり」だけ","stop"],["直す手を打っても、2回続けて数字が動かなかった","stop"]];
 let score={fix:0,keep:0,stop:0},picked={};
@@ -59,11 +59,11 @@ function show(){if(Object.keys(picked).length<3)return;const r=document.getEleme
 let d,w;if(score.stop>=2&&score.stop>=score.fix){d='やめる方向で、時期を決める';w='続ける理由が感情だけで、数字が2回動かなかったなら、それ以上は損失が増えるだけです。やめる時期と、在庫・契約の片付け方を決めてください。やめる判断は次の資源の確保です。';}
 else if(score.keep>=1&&score.fix===0){d='続ける。ただし理由を記録する';w='入口としての役割があるなら続けられます。ただし、その役割が数字で見えるよう、入口経由の売上を記録し始めてください。';}
 else{d='直す手を、期限つきで1回だけ打つ';w='理由が数字で説明でき、直す手があるなら、期限（例：3か月）と成功の数字を先に決めて1回だけ打ちます。期限までに動かなければ、その時点でやめる判断に切り替えてください。';}
-document.getElementById('dir').textContent=d;document.getElementById('why').textContent=w;helped('diagnosis_completed');}
+document.getElementById('dir').textContent=d;document.getElementById('why').textContent=w;document.getElementById('nextPrompt').textContent='私の店の撤退・継続診断の結果、「'+d+'」でした。理由：'+w+' この結果をもとに、判断の期限と、期限までに見る数字と、やめる場合の片付けの順番を具体的に挙げてください。';helped('diagnosis_completed');}
 </script>
 <h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限</a>／<a href="mall-compare.html">3大モール利益比較</a></p>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
-<p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
+<p><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">相談窓口にメールする（レイクラム合同会社）</a></p>
 <p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
 </div><footer><div class="wrap"><p><a href="../">AI増客 ─ EC増客の相談室</a>／運営：レイクラム合同会社</p></div></footer>
 </body></html>

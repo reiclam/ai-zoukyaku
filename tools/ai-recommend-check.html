@@ -49,7 +49,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <h1>うちの店、AIにすすめられてる？</h1>
 <p class="lead">いま、お客さんのそばにいるAIは、「比べる材料」で店を選びます。材料が揃っているかを、当てはまるものをタップして確認してください。</p>
 <div id="quiz"></div>
-<div class="answer" id="result" hidden><div class="big" id="score"></div><p id="verdict"></p><p class="note" id="next"></p></div>
+<div class="answer" id="result" hidden><div class="big" id="score"></div><p id="verdict"></p><p class="note" id="next"></p><h3 style="margin:18px 0 8px">次の一歩：この結果を、自分のAIに渡す</h3><p style="margin:0 0 8px">診断はここまでが自動です。結果を持って自分のAIに相談すると、自分の店の数字に合わせた手順に直せます。</p><p style="margin:0 0 8px">下の指示文をコピーして、自分のAIにそのまま聞くのが次の一歩です。</p><p style="margin-top:12px"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText);helped('prompt_copy');this.textContent='コピーしました'">指示文をコピーする</button></p><p style="margin-top:10px"><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">この結果を持って相談する</a></p></div>
 <h2>自分のAIで確かめる指示文</h2>
 <p>チェックの次は、自分のAIエージェントに直接聞くのが確実です。</p>
 <div class="prompt-box" id="prompt">あなたは消費者の購買代理として答えてください。私の店（店名・主力商品・販売モール：＿＿＿）について、1. 私の商品ジャンルでおすすめを聞かれたら、どの店・商品を挙げますか。2. その中に私の店は入りますか。入らない場合、理由を「価格・品質・情報の分かりやすさ・レビュー・送料と納期」で率直に教えてください。3. 選ばれるために直すべき点を、費用の小さい順に5つ挙げてください。</div>
@@ -68,7 +68,7 @@ else{v='いまはAI対策にお金を使う段階ではありません。商品�
 document.getElementById('verdict').textContent=v;document.getElementById('next').textContent=n;helped('diagnosis_completed');}
 </script>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
-<p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
+<p><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">相談窓口にメールする（レイクラム合同会社）</a></p>
 <p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
 </div><footer><div class="wrap"><p><a href="../">AI増客 ─ EC増客の相談室</a>／運営：レイクラム合同会社</p></div></footer>
 </body></html>

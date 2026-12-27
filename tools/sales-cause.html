@@ -49,7 +49,7 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:24px 0 40px;colo
 <h1>売上が前年より2割減った。何から調べる？</h1>
 <p class="lead">売上は「アクセス × 買われる率 × 1回の金額」でできています。リピート購入はこの式の外に掛ける数字ではなく、買われる率と1回の金額の中にすでに含まれています。前年の同じ月と比べて下がったものをタップしてください（分からないものは、そのままが答えです）。</p>
 <div id="quiz"></div>
-<div class="answer" id="result" hidden><p class="unit">最初に調べるのは</p><div class="big" id="first"></div><p id="why"></p><p class="note" id="order"></p></div>
+<div class="answer" id="result" hidden><p class="unit">最初に調べるのは</p><div class="big" id="first"></div><p id="why"></p><p class="note" id="order"></p><h3 style="margin:18px 0 8px">次の一歩：この結果を、自分のAIに渡す</h3><p style="margin:0 0 8px">診断はここまでが自動です。結果を持って自分のAIに相談すると、自分の店の数字に合わせた手順に直せます。</p><div class="prompt-box" id="nextPrompt"></div><p style="margin-top:12px"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('nextPrompt').innerText);helped('prompt_copy');this.textContent='コピーしました'">指示文をコピーする</button></p><p style="margin-top:10px"><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">この結果を持って相談する</a></p></div>
 <script>
 const Q=[["アクセス数（訪問者数）","access"],["買われる率（購入率）","cvr"],["1回の金額（客単価）","aov"],["リピート購入","repeat"]];
 let pick=null;const quiz=document.getElementById('quiz');
@@ -60,11 +60,11 @@ aov:["セットと送料無料ライン","単価が下がったなら、まと�
 repeat:["買った後の7日間","新規は来ているのに積み上がらない状態です。届いた日・初めて使う日・困った日に店が何をしたかが原因です。「買った後の7日間」診断へ進んでください。"],
 unknown:["数字の置き場所","原因の前に、4つの数字（アクセス・買われる率・1回の金額・リピート）を毎月同じ日に見る場所を決めることが先です。数字が見えない店は、勘で広告費を使うことになります。"]};
 function show(){const r=document.getElementById('result');r.hidden=false;document.getElementById('first').textContent=M[pick][0];document.getElementById('why').textContent=M[pick][1];
-document.getElementById('order').textContent='調べる順番の原則：売上 ＝ アクセス × 買われる率 × 1回の金額。下がった段だけを直し、他の段は触らない。';helped('diagnosis_completed');}
+document.getElementById('order').textContent='調べる順番の原則：売上 ＝ アクセス × 買われる率 × 1回の金額。下がった段だけを直し、他の段は触らない。';document.getElementById('nextPrompt').textContent='私の店の売上診断の結果、「最初に調べるのは：'+M[pick][0]+'」でした。理由：'+M[pick][1]+' この結果をもとに、私の店で今週やることを費用の小さい順に3つ、具体的な手順で挙げてください。必要な数字が足りなければ、何を確認すればよいかも教えてください。';helped('diagnosis_completed');}
 </script>
 <h2>あわせて使う道具</h2><p><a href="profit-roas.html">損益分岐ROAS・広告費上限の計算</a>／<a href="after-buy-7days.html">買った後の7日間 診断</a>／<a href="goal-reverse.html">目標逆算</a></p>
 <section><h2>判断が残ったら</h2><p>計算と診断で出た結果が土台です。その先の「決める」は、人間の専門家との相談窓口があります。道具の結果を持ってきていただければ、その先から一緒に考えます。</p>
-<p><a class="btn sub" href="mailto:info@reiclam.com">相談窓口にメールする（レイクラム合同会社）</a></p>
+<p><a class="btn sub" href="mailto:info@reiclam.com" onclick="helped('consult_click')">相談窓口にメールする（レイクラム合同会社）</a></p>
 <p class="note">関連：<a href="https://muse.ai/s/aizong-wu-bu-le-tian-shi-chang-wxl6xdq5ekixxs/IM4mpMwI2lpyM_W4ZUSWaGHSyw6MuC8tZqlzyc6xttQ" target="_blank" rel="noopener">AI総務部</a>／<a href="https://muse.ai/s/aicai-wu-bu-jue-suan-fen-xi-shi-mxb6xdxz3qxlxyqxq/MAiUlvo0eAfddtkX8xfAX1lHEAeJDLpexeCxie_MFfg" target="_blank" rel="noopener">AI副社長パーク</a>（運営の仕組みづくり・決算分析の相談先）</p></section>
 </div><footer><div class="wrap"><p><a href="../">AI増客 ─ EC増客の相談室</a>／運営：レイクラム合同会社</p></div></footer>
 </body></html>
